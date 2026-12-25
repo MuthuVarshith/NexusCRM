@@ -3,6 +3,7 @@ import { Icon } from './icon';
 
 /** Put on a `<th>`: `<th appSort="value" [current]="sort" (sorted)="...">Value</th>`. */
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector -- a table header has to stay a <th>
   selector: 'th[appSort]',
   imports: [Icon],
   template: `

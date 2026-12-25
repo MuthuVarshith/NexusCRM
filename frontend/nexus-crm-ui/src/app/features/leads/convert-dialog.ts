@@ -17,7 +17,7 @@ import { createSaver } from '../../shared/forms/save';
   template: `
     <app-form-dialog title="Convert lead" action="Convert lead" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
       <div [formGroup]="form">
-        <p class="intro">{{ lead.firstName }} {{ lead.lastName }} becomes a contact. Notes, activities and open tasks move along.</p>
+        <p class="intro" tabindex="-1" cdkFocusInitial>{{ lead.firstName }} {{ lead.lastName }} becomes a contact. Notes, activities and open tasks move along.</p>
         <app-record-field label="Use an existing contact instead (optional)" type="Contact" [control]="form.controls.contact" />
         <app-record-field label="Existing company (optional)" type="Company" [control]="form.controls.company" />
         @if (lead.companyName && !form.controls.company.value) {
@@ -38,6 +38,7 @@ import { createSaver } from '../../shared/forms/save';
   `,
   styles: `
     .intro {
+      outline: none;
       margin-bottom: 16px;
     }
     mat-checkbox {

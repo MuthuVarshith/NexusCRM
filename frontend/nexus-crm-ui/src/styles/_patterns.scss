@@ -158,6 +158,10 @@ table.data {
   }
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -211,7 +215,7 @@ mat-dialog-content > .mat-mdc-form-field:first-child {
 .detail {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  gap: 0;
+  min-height: calc(100dvh - 236px);
   border-top: 1px solid var(--line);
 
   > aside {

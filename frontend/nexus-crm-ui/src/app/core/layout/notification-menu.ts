@@ -29,6 +29,8 @@ import { NotificationStore } from '../services/notification.store';
       }
     </button>
     <mat-menu #menu="matMenu" xPosition="before" class="notification-panel">
+      <!-- Not a control: keeps clicks inside from closing the menu. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
       <header (click)="$event.stopPropagation()">
         <h2>Notifications</h2>
         @if (store.unread()) {

@@ -15,13 +15,14 @@
 
 <app-resource class="page-body" [of]="data" [rows]="10">
   @if (data.value(); as d) {
+    @if (seesDeals) {
     <section class="pipeline" aria-labelledby="pipeline-title">
       <header>
         <div>
           <h2 id="pipeline-title">{{ d.isTeamView ? 'Open pipeline' : 'Your open pipeline' }}</h2>
           <p class="headline">{{ d.totals.openPipelineValue | money: d.currency }}</p>
           <p class="muted">
-            {{ d.totals.activeDeals }} open deals. Weighted by probability, {{ d.totals.weightedPipelineValue | money: d.currency }}.
+            {{ d.totals.activeDeals }} open {{ d.totals.activeDeals === 1 ? 'deal' : 'deals' }}. Weighted by probability, {{ d.totals.weightedPipelineValue | money: d.currency }}.
           </p>
         </div>
         <a class="btn" routerLink="/pipeline">Open board</a>
@@ -32,6 +33,7 @@
         <app-empty class="compact" icon="handshake" title="No open deals" text="Create a deal or convert a qualified lead to start the pipeline." />
       }
     </section>
+    }
 
     <section class="figures" aria-label="Key figures">
       @for (figure of figures(); track figure.label) {
@@ -43,6 +45,7 @@
       }
     </section>
 
+    @if (seesDeals) {
     <div class="split">
       <section aria-labelledby="revenue-title">
         <h2 id="revenue-title">Won deals by month</h2>
@@ -57,6 +60,7 @@
         </section>
       }
     </div>
+    }
 
     <div class="split">
       <section aria-labelledby="recent-title">

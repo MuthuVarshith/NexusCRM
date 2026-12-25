@@ -66,7 +66,7 @@
               <td class="num">{{ lead.score }}</td>
               <td class="wide-only">{{ lead.source | humanize }}</td>
               <td class="wide-only"><app-person [name]="lead.owner?.name" /></td>
-              <td class="wide-only muted">{{ lead.createdAt | ago }}</td>
+              <td class="wide-only muted nowrap">{{ lead.createdAt | ago }}</td>
             </tr>
           }
         </tbody>

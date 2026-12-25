@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { InsightsApi } from '../../core/api/insights.api';
-import { HumanizePipe } from '../../shared/pipes/labels';
+import { humanize, HumanizePipe } from '../../shared/pipes/labels';
 import { EmptyState, PersonLabel } from '../../shared/ui/bits';
 import { enumOptions, Filter, MemberFilter } from '../../shared/ui/filters';
 import { Pager } from '../../shared/ui/pager';
@@ -28,7 +28,7 @@ const RECORDS = ['Lead', 'Contact', 'Company', 'Deal', 'CrmTask', 'Pipeline', 'W
             <tbody>
               @for (entry of log.value()!.items; track entry.id) {
                 <tr>
-                  <td>{{ entry.occurredAt | date: 'd MMM y, HH:mm' }}</td>
+                  <td class="nowrap">{{ entry.occurredAt | date: 'd MMM y, HH:mm' }}</td>
                   <td><app-person [name]="entry.userName" empty="Automation" /></td>
                   <td>{{ entry.entityType.replace('Crm', '') | humanize }} {{ entry.action.toLowerCase() }}</td>
                   <td class="wide-only changes">{{ summary(entry.changes) }}</td>
@@ -71,5 +71,5 @@ export class AuditLog {
   protected readonly log = rxResource({ params: () => this.query(), stream: ({ params }) => this.api.auditLogs(params) });
 
   protected summary = (changes: { field: string; to: string | null }[]) =>
-    changes.map((change) => `${change.field}: ${change.to ?? 'empty'}`).join(', ');
+    changes.map((change) => `${humanize(change.field.replace(/Id$/, ''))}: ${change.to ?? 'empty'}`).join(', ');
 }

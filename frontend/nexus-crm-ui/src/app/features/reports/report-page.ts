@@ -16,7 +16,7 @@ import { ResourceView } from '../../shared/ui/resource-view';
 import { periodText } from '../dashboard/dashboard';
 
 const KINDS: { value: ReportKind; label: string }[] = [
-  { value: 'Leads', label: 'Leads by source' },
+  { value: 'Leads', label: 'Lead generation' },
   { value: 'LeadConversion', label: 'Lead conversion' },
   { value: 'Revenue', label: 'Revenue' },
   { value: 'Deals', label: 'Deals' },

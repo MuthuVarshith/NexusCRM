@@ -124,6 +124,20 @@ p.muted {
   font-size: 0.875rem;
 }
 
+@media (max-width: 1240px) {
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    a:nth-child(3n) {
+      border-right: 0;
+    }
+
+    a:nth-child(n + 4) {
+      border-top: 1px solid var(--line);
+    }
+  }
+}
+
 @media (max-width: 1000px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
@@ -137,6 +151,15 @@ p.muted {
 
     a {
       padding-inline: 16px;
+      border-right: 0;
+    }
+
+    a:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+
+    a:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
     }
   }
 

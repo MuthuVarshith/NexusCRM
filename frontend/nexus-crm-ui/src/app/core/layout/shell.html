@@ -1,6 +1,8 @@
 <a class="skip" href="#content" (click)="skip($event)">Skip to content</a>
 
 @if (menuOpen()) {
+  <!-- Escape closes the menu too; this only adds the tap beside it. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="backdrop" (click)="menuOpen.set(false)"></div>
 }
 

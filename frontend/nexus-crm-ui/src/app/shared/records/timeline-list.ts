@@ -34,7 +34,7 @@ const ICONS: Record<Activity['type'], string> = {
           <div class="body">
             <p class="meta">
               <strong>{{ item.createdBy.name }}</strong> {{ verbs[item.type] }}
-              <time [attr.datetime]="item.occurredAt" [title]="item.occurredAt | date: 'medium'">{{ item.occurredAt | ago }}</time>
+              <time [attr.datetime]="item.occurredAt" [title]="item.occurredAt | date: 'medium'">{{ item.occurredAt | ago }}</time>&ngsp;
               @if (item.durationMinutes) {
                 <span>for {{ item.durationMinutes }} minutes</span>
               }
