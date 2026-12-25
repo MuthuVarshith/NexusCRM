@@ -79,7 +79,7 @@ public class DemoDataSeeder(AppDbContext db, UserManager<User> users, WorkContex
         var companies = AddCompanies(reps);
         var contacts = AddContacts(companies, reps);
         AddDeals(pipeline, contacts, reps);
-        AddLeads(reps);
+        AddLeads(contacts, reps);
         await db.SaveChangesAsync(ct);
         AddEngagement(contacts, reps);
         await db.SaveChangesAsync(ct);
@@ -172,7 +172,7 @@ public class DemoDataSeeder(AppDbContext db, UserManager<User> users, WorkContex
         }
     }
 
-    private void AddLeads(List<User> reps)
+    private void AddLeads(List<Contact> contacts, List<User> reps)
     {
         var sources = Enum.GetValues<LeadSource>().Where(s => s is not (LeadSource.Import or LeadSource.Other)).ToList();
         for (var i = 0; i < 90; i++)
@@ -196,13 +196,24 @@ public class DemoDataSeeder(AppDbContext db, UserManager<User> users, WorkContex
             };
             var status = _random.Next(10) switch { < 3 => LeadStatus.New, < 6 => LeadStatus.Contacted, < 9 => LeadStatus.Qualified, _ => LeadStatus.Unqualified };
             lead.ChangeStatus(status, DaysAgo(Math.Max(0.05, created - 3)));
+            if (status == LeadStatus.Qualified && i % 2 == 0)
+            {
+                var contact = contacts[i % contacts.Count];
+                lead.OwnerId ??= Pick(reps).Id;
+                lead.MarkConverted(contact.Id, contact.CompanyId, null, DaysAgo(Math.Max(0.02, created - 9)));
+            }
             db.Leads.Add(lead);
         }
     }
 
     private void AddEngagement(List<Contact> contacts, List<User> reps)
     {
-        string[] subjects = ["Introductory call", "Product walkthrough", "Sent pricing summary", "Quarterly review", "Contract questions"];
+        // One list per activity type, in the order of the enum: call, meeting, email, other interaction.
+        string[][] subjects =
+        [
+            ["Introductory call", "Call about contract terms"], ["Product walkthrough", "Quarterly review"],
+            ["Sent pricing summary", "Shared the updated proposal"], ["Met at a trade fair", "Asked for a reference"]
+        ];
         string[] details = ["Interested in starting with one team.", "Asked for references from the same industry.", "Wants to compare the annual and monthly plans.", "Decision expected after the board meeting."];
         var deals = db.Deals.Local.ToList();
         for (var i = 0; i < 80; i++)
@@ -211,7 +222,7 @@ public class DemoDataSeeder(AppDbContext db, UserManager<User> users, WorkContex
             db.Activities.Add(new Activity
             {
                 Type = (ActivityType)(i % 4),
-                Subject = subjects[i % subjects.Length],
+                Subject = subjects[i % 4][i / 4 % 2],
                 Details = Pick(details),
                 OccurredAt = DaysAgo(80 - i + 0.1),
                 DurationMinutes = i % 4 == 2 ? null : _random.Next(2, 12) * 5,

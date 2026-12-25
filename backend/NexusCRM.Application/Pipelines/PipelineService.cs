@@ -118,9 +118,9 @@ public class PipelineService(IAppDbContext db, RecordAccess access, WorkContext 
             })
             .ToDictionaryAsync(t => t.StageId, ct);
 
-        var cards = (await deals
-                .GroupBy(d => d.StageId)
-                .SelectMany(g => g.OrderByDescending(d => d.BoardPosition).ThenBy(d => d.Id).Take(CardsPerColumn))
+        var cards = (await db.PipelineStages.Where(s => s.PipelineId == id)
+                .SelectMany(s => deals.Where(d => d.StageId == s.Id)
+                    .OrderByDescending(d => d.BoardPosition).ThenBy(d => d.Id).Take(CardsPerColumn))
                 .Select(d => new
                 {
                     d.StageId,

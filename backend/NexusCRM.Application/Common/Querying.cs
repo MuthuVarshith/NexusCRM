@@ -49,8 +49,9 @@ public static class QueryExtensions
     public static IQueryable<T> MatchingSearch<T>(this IQueryable<T> query, string? search) where T : class
     {
         if (string.IsNullOrWhiteSpace(search)) return query;
+        // Without an explicit escape character, Npgsql turns escaping off.
         var pattern = "%" + EscapeLike(search.Trim()) + "%";
-        return query.Where(x => EF.Functions.ILike(EF.Property<string>(x, "SearchText"), pattern));
+        return query.Where(x => EF.Functions.ILike(EF.Property<string>(x, "SearchText"), pattern, @"\"));
     }
 
     public static async Task<T> FindOrThrowAsync<T>(this IQueryable<T> query, Guid id, string what, CancellationToken ct)

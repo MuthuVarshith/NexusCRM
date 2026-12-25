@@ -172,7 +172,7 @@ public class ContactService(IAppDbContext db, RecordAccess access, WorkContext w
             tags.Add(tag);
         }
 
-        contact.Tags.RemoveAll(existing => tags.All(t => t.Id != existing.TagId));
+        db.ContactTags.RemoveRange(contact.Tags.Where(existing => tags.All(t => t.Id != existing.TagId)));
         contact.Tags.AddRange(tags.Where(t => contact.Tags.All(existing => existing.TagId != t.Id))
             .Select(t => new ContactTag { ContactId = contact.Id, TagId = t.Id, Tag = t }));
     }
