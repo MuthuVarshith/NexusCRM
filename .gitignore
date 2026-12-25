@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+.vs/
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+# Secrets and local state
+.env
+*.pfx
+*.pem
+appsettings.Local.json
+# Logs and OS files
+logs/
+*.log
+.DS_Store
+.idea/
+.vscode/

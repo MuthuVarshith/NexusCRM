@@ -1,0 +1,91 @@
+# Everything needed to run NexusCRM on one machine.
+#   Development infrastructure only:  docker compose up -d postgres redis mailpit
+#   The whole application:            docker compose --profile app up -d --build
+name: nexuscrm
+
+services:
+  postgres:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8
+    # Only short-lived cache entries and SignalR messages live here, so nothing is persisted.
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--save", "", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+    restart: unless-stopped
+
+  migrate:
+    profiles: [app]
+    build: { context: ./backend }
+    command: ["migrate"]
+    environment: &api-environment
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Database: Host=postgres;Database=${POSTGRES_DB};Username=nexuscrm_app;Password=${APP_DB_PASSWORD}
+      ConnectionStrings__Redis: redis:6379,password=${REDIS_PASSWORD}
+      App__PublicUrl: ${PUBLIC_URL}
+      Security__RequireSecureCookies: ${REQUIRE_SECURE_COOKIES}
+      Security__TrustForwardedHeaders: "true"
+      Email__Host: ${EMAIL_HOST}
+      Email__Port: ${EMAIL_PORT}
+      Email__Username: ${EMAIL_USERNAME}
+      Email__Password: ${EMAIL_PASSWORD}
+      Email__UseTls: ${EMAIL_USE_TLS}
+      Email__From: ${EMAIL_FROM}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT}
+      # The owner account. Only this one-off container receives it.
+      ConnectionStrings__Migrations: Host=postgres;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    profiles: [app]
+    build: { context: ./backend }
+    environment:
+      <<: *api-environment
+      ConnectionStrings__Migrations: ""
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    profiles: [app]
+    build: { context: ./frontend/nexus-crm-ui }
+    ports: ["${WEB_PORT}:8080"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
