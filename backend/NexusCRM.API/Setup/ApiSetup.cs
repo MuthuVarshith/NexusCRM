@@ -33,6 +33,7 @@ public static class ApiSetup
             options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
         });
 
+        services.AddRouting(options => options.LowercaseUrls = true);
         services.AddApiVersioning(options =>
         {
             options.DefaultApiVersion = new ApiVersion(1);

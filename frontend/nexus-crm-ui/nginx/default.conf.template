@@ -14,7 +14,7 @@ server {
     server_tokens off;
     root /usr/share/nginx/html;
     # Slightly above the API's own limit for lead imports.
-    client_max_body_size 3m;
+    client_max_body_size 6m;
 
     gzip on;
     gzip_comp_level 6;

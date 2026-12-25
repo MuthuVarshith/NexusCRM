@@ -31,7 +31,7 @@ const TEMPLATE =
         }
       } @else {
         <p>
-          Choose a CSV file of up to 2 MB. The first line names the columns; “First name” and “Last name” are needed.
+          Choose a CSV file of up to 5 MB. The first line names the columns; “First name” and “Last name” are needed.
           <a [href]="template" download="leads-template.csv">Download a template</a>
         </p>
         <label
