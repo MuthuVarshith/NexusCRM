@@ -37,7 +37,10 @@ describe('charts', () => {
   it('marks the current stage and offers the others', async () => {
     TestBed.configureTestingModule({ providers: [provideLucideIcons(...ICONS)] });
     const fixture = TestBed.createComponent(StagePath);
-    fixture.componentRef.setInput('steps', ['A', 'B', 'C'].map((id) => ({ id, label: id })));
+    fixture.componentRef.setInput(
+      'steps',
+      ['A', 'B', 'C'].map((id) => ({ id, label: id })),
+    );
     fixture.componentRef.setInput('current', 'B');
     const picked = vi.fn();
     fixture.componentInstance.picked.subscribe(picked);

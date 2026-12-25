@@ -24,7 +24,20 @@ import { LostDialog } from './lost-dialog';
 import { load } from '../../shared/ui/load';
 
 @Component({
-  imports: [DatePipe, RouterLink, AgoPipe, Can, Engagement, Icon, MemberFilter, MoneyPipe, PageHeader, PersonLabel, ResourceView, StagePath],
+  imports: [
+    DatePipe,
+    RouterLink,
+    AgoPipe,
+    Can,
+    Engagement,
+    Icon,
+    MemberFilter,
+    MoneyPipe,
+    PageHeader,
+    PersonLabel,
+    ResourceView,
+    StagePath,
+  ],
   templateUrl: './deal-detail.html',
   styles: `
     .path {
@@ -90,7 +103,8 @@ export class DealDetail {
     });
   }
 
-  protected isLate = (deal: Deal) => deal.status === 'Open' && !!deal.expectedCloseDate && deal.expectedCloseDate < new Date().toISOString().slice(0, 10);
+  protected isLate = (deal: Deal) =>
+    deal.status === 'Open' && !!deal.expectedCloseDate && deal.expectedCloseDate < new Date().toISOString().slice(0, 10);
 
   protected async edit(deal: Deal): Promise<void> {
     const saved = await DealDialog.open(this.dialog, { deal });

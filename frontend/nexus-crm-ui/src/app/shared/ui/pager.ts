@@ -9,10 +9,22 @@ import { Icon } from './icon';
     @if (last() > 1) {
       <nav aria-label="Pages">
         <span>{{ from() }} to {{ to() }} of {{ of().totalCount }}</span>
-        <button type="button" class="btn small icon" aria-label="Previous page" [disabled]="of().page <= 1" (click)="page.emit(of().page - 1)">
+        <button
+          type="button"
+          class="btn small icon"
+          aria-label="Previous page"
+          [disabled]="of().page <= 1"
+          (click)="page.emit(of().page - 1)"
+        >
           <app-icon name="chevron-left" [size]="16" />
         </button>
-        <button type="button" class="btn small icon" aria-label="Next page" [disabled]="of().page >= last()" (click)="page.emit(of().page + 1)">
+        <button
+          type="button"
+          class="btn small icon"
+          aria-label="Next page"
+          [disabled]="of().page >= last()"
+          (click)="page.emit(of().page + 1)"
+        >
           <app-icon name="chevron-right" [size]="16" />
         </button>
       </nav>

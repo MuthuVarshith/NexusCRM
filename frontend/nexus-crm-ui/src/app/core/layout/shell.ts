@@ -21,7 +21,16 @@ const COLLAPSED = 'nexus-sidebar-collapsed';
 @Component({
   selector: 'app-shell',
   imports: [
-    RouterOutlet, RouterLink, RouterLinkActive, MatTooltipModule, GlobalSearch, Icon, Logo, NotificationMenu, OrganizationMenu, UserMenu,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    MatTooltipModule,
+    GlobalSearch,
+    Icon,
+    Logo,
+    NotificationMenu,
+    OrganizationMenu,
+    UserMenu,
   ],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',

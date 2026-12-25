@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test';
 import { createLead, registerOrganization, signIn } from './support';
 
 test('from a new organization to a won deal', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+  page.on('pageerror', (error) => problems.push(error.message));
+
   const account = await test.step('register, sign out and sign in again', async () => {
     const created = await registerOrganization(page, 'Flow');
     await page.getByRole('button', { name: /Account of/ }).click();
@@ -85,4 +89,6 @@ test('from a new organization to a won deal', async ({ page }) => {
     await expect(figures.getByRole('link', { name: /^Won \$12K/ })).toBeVisible();
     await expect(figures.getByRole('link', { name: /^Win rate 100%/ })).toBeVisible();
   });
+
+  expect(problems, 'errors in the browser console').toEqual([]);
 });

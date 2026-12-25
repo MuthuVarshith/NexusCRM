@@ -2,9 +2,20 @@
   @if (company.value(); as c) {
     <app-page-header [title]="c.name" [subtitle]="c.industry">
       <button type="button" class="btn" *appCan="'UpdateCustomer'" (click)="edit(c)"><app-icon name="pencil" [size]="15" /> Edit</button>
-      <button type="button" class="btn" *appCan="'CreateCustomer'" (click)="addContact(c)"><app-icon name="user-plus" [size]="16" /> Add contact</button>
-      <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="addDeal(c)"><app-icon name="plus" [size]="16" /> New deal</button>
-      <button type="button" class="btn quiet icon" *appCan="'DeleteCustomer'" aria-label="Archive company" title="Archive company" (click)="archive(c)">
+      <button type="button" class="btn" *appCan="'CreateCustomer'" (click)="addContact(c)">
+        <app-icon name="user-plus" [size]="16" /> Add contact
+      </button>
+      <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="addDeal(c)">
+        <app-icon name="plus" [size]="16" /> New deal
+      </button>
+      <button
+        type="button"
+        class="btn quiet icon"
+        *appCan="'DeleteCustomer'"
+        aria-label="Archive company"
+        title="Archive company"
+        (click)="archive(c)"
+      >
         <app-icon name="archive" [size]="17" />
       </button>
     </app-page-header>
@@ -13,26 +24,56 @@
       <aside>
         <dl class="facts">
           @if (c.website) {
-            <div><dt>Website</dt><dd><a [href]="c.website" target="_blank" rel="noopener noreferrer">{{ c.website.replace('https://', '') }}</a></dd></div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a [href]="c.website" target="_blank" rel="noopener noreferrer">{{ c.website.replace('https://', '') }}</a>
+              </dd>
+            </div>
           }
           @if (c.email) {
-            <div><dt>Email</dt><dd><a [href]="'mailto:' + c.email">{{ c.email }}</a></dd></div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a [href]="'mailto:' + c.email">{{ c.email }}</a>
+              </dd>
+            </div>
           }
           @if (c.phone) {
-            <div><dt>Phone</dt><dd><a [href]="'tel:' + c.phone">{{ c.phone }}</a></dd></div>
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a [href]="'tel:' + c.phone">{{ c.phone }}</a>
+              </dd>
+            </div>
           }
           @if (address()) {
-            <div><dt>Address</dt><dd>{{ address() }}</dd></div>
+            <div>
+              <dt>Address</dt>
+              <dd>{{ address() }}</dd>
+            </div>
           }
           @if (c.employeeCount !== null) {
-            <div><dt>Employees</dt><dd>{{ c.employeeCount | number }}</dd></div>
+            <div>
+              <dt>Employees</dt>
+              <dd>{{ c.employeeCount | number }}</dd>
+            </div>
           }
           @if (c.annualRevenue !== null) {
-            <div><dt>Annual revenue</dt><dd>{{ c.annualRevenue | money }}</dd></div>
+            <div>
+              <dt>Annual revenue</dt>
+              <dd>{{ c.annualRevenue | money }}</dd>
+            </div>
           }
-          <div><dt>Owner</dt><dd><app-person [name]="c.owner?.name" /></dd></div>
+          <div>
+            <dt>Owner</dt>
+            <dd><app-person [name]="c.owner?.name" /></dd>
+          </div>
           @if (c.description) {
-            <div><dt>About</dt><dd>{{ c.description }}</dd></div>
+            <div>
+              <dt>About</dt>
+              <dd>{{ c.description }}</dd>
+            </div>
           }
         </dl>
         <section class="people">

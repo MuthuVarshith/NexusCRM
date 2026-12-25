@@ -8,13 +8,26 @@
           <button type="button" class="btn primary" (click)="win(d)"><app-icon name="trophy" [size]="16" /> Mark as won</button>
         }
       }
-      <button type="button" class="btn quiet icon" *appCan="'DeleteDeal'" aria-label="Archive deal" title="Archive deal" (click)="archive(d)">
+      <button
+        type="button"
+        class="btn quiet icon"
+        *appCan="'DeleteDeal'"
+        aria-label="Archive deal"
+        title="Archive deal"
+        (click)="archive(d)"
+      >
         <app-icon name="archive" [size]="17" />
       </button>
     </app-page-header>
 
     <div class="path">
-      <app-stage-path [steps]="steps()" [current]="d.stage.id" [lost]="d.status === 'Lost'" [disabled]="!session.can('UpdateDeal')" (picked)="move(d, $event)" />
+      <app-stage-path
+        [steps]="steps()"
+        [current]="d.stage.id"
+        [lost]="d.status === 'Lost'"
+        [disabled]="!session.can('UpdateDeal')"
+        (picked)="move(d, $event)"
+      />
     </div>
 
     <div class="detail">
@@ -25,12 +38,21 @@
         }
         <dl class="facts">
           @if (d.status === 'Open') {
-            <div><dt>Probability</dt><dd>{{ d.probability }}%, weighted {{ (d.baseValue * d.probability) / 100 | money }}</dd></div>
+            <div>
+              <dt>Probability</dt>
+              <dd>{{ d.probability }}%, weighted {{ (d.baseValue * d.probability) / 100 | money }}</dd>
+            </div>
           } @else {
-            <div><dt>{{ d.status === 'Won' ? 'Won on' : 'Lost on' }}</dt><dd>{{ d.closedAt | date: 'mediumDate' }}</dd></div>
+            <div>
+              <dt>{{ d.status === 'Won' ? 'Won on' : 'Lost on' }}</dt>
+              <dd>{{ d.closedAt | date: 'mediumDate' }}</dd>
+            </div>
           }
           @if (d.lostReason) {
-            <div><dt>Reason</dt><dd>{{ d.lostReason }}</dd></div>
+            <div>
+              <dt>Reason</dt>
+              <dd>{{ d.lostReason }}</dd>
+            </div>
           }
           @if (d.expectedCloseDate) {
             <div>
@@ -39,10 +61,20 @@
             </div>
           }
           @if (d.company; as company) {
-            <div><dt>Company</dt><dd><a [routerLink]="['/companies', company.id]">{{ company.name }}</a></dd></div>
+            <div>
+              <dt>Company</dt>
+              <dd>
+                <a [routerLink]="['/companies', company.id]">{{ company.name }}</a>
+              </dd>
+            </div>
           }
           @if (d.contact; as contact) {
-            <div><dt>Contact</dt><dd><a [routerLink]="['/contacts', contact.id]">{{ contact.name }}</a></dd></div>
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <a [routerLink]="['/contacts', contact.id]">{{ contact.name }}</a>
+              </dd>
+            </div>
           }
           <div>
             <dt>Owner</dt>
@@ -55,7 +87,10 @@
             </dd>
           </div>
           @if (d.description) {
-            <div><dt>Description</dt><dd>{{ d.description }}</dd></div>
+            <div>
+              <dt>Description</dt>
+              <dd>{{ d.description }}</dd>
+            </div>
           }
         </dl>
         <section class="stages">
@@ -65,7 +100,9 @@
               @for (step of stages.value(); track step.id) {
                 <li>
                   <span>{{ step.toStage }}</span>
-                  <small [title]="step.changedAt | date: 'medium'">{{ step.changedAt | ago }}{{ step.changedBy ? ', ' + step.changedBy : '' }}</small>
+                  <small [title]="step.changedAt | date: 'medium'"
+                    >{{ step.changedAt | ago }}{{ step.changedBy ? ', ' + step.changedBy : '' }}</small
+                  >
                 </li>
               }
             </ol>

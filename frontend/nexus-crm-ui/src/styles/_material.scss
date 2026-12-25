@@ -36,9 +36,23 @@ html {
   --mat-sys-level2: var(--shadow);
   --mat-sys-level3: var(--shadow);
 
-  @include mat.menu-overrides((container-shape: 10px));
-  @include mat.dialog-overrides((container-max-width: 95vw, container-elevation-shadow: var(--shadow)));
-  @include mat.form-field-overrides((outlined-container-shape: 8px, outlined-outline-color: var(--line-strong)));
+  @include mat.menu-overrides(
+    (
+      container-shape: 10px,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-max-width: 95vw,
+      container-elevation-shadow: var(--shadow),
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 8px,
+      outlined-outline-color: var(--line-strong),
+    )
+  );
 }
 
 .mat-mdc-form-field {

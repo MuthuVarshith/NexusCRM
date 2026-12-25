@@ -24,7 +24,12 @@ import { FormMessage } from './form-message';
     <form [formGroup]="form" (ngSubmit)="submit()">
       <app-text-field label="Organization name" autocomplete="organization" [control]="form.controls.name" />
       <app-text-field label="Industry (optional)" [control]="form.controls.industry" />
-      <app-select-field label="Reporting currency" [options]="currencies" [control]="form.controls.currency" hint="Totals and reports use it. It cannot change once you have deals." />
+      <app-select-field
+        label="Reporting currency"
+        [options]="currencies"
+        [control]="form.controls.currency"
+        hint="Totals and reports use it. It cannot change once you have deals."
+      />
       <app-select-field label="Time zone" [options]="zones" [control]="form.controls.timeZone" />
       <button type="submit" class="btn primary wide" [disabled]="saver.saving()">Create organization</button>
     </form>

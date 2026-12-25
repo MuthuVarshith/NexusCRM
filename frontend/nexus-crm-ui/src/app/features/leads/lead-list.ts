@@ -23,7 +23,21 @@ import { LEAD_SOURCES, LEAD_STATUSES } from './lead-choices';
 
 @Component({
   imports: [
-    RouterLink, AgoPipe, Badge, Can, EmptyState, Filter, HumanizePipe, Icon, MemberFilter, PageHeader, Pager, PersonLabel, ResourceView, SearchBox, SortHeader,
+    RouterLink,
+    AgoPipe,
+    Badge,
+    Can,
+    EmptyState,
+    Filter,
+    HumanizePipe,
+    Icon,
+    MemberFilter,
+    PageHeader,
+    Pager,
+    PersonLabel,
+    ResourceView,
+    SearchBox,
+    SortHeader,
   ],
   templateUrl: './lead-list.html',
   styles: `

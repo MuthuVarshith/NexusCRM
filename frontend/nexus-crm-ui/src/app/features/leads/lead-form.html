@@ -38,7 +38,9 @@
     </fieldset>
 
     <footer>
-      <button type="submit" class="btn primary" [disabled]="saver.saving()">{{ saver.saving() ? 'Saving…' : id() ? 'Save changes' : 'Create lead' }}</button>
+      <button type="submit" class="btn primary" [disabled]="saver.saving()">
+        {{ saver.saving() ? 'Saving…' : id() ? 'Save changes' : 'Create lead' }}
+      </button>
       <a class="btn" [routerLink]="id() ? ['/leads', id()] : '/leads'">Cancel</a>
     </footer>
   </form>

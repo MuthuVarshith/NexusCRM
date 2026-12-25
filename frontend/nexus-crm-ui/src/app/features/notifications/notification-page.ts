@@ -17,11 +17,17 @@ import { ResourceView } from '../../shared/ui/resource-view';
   imports: [EmptyState, Icon, NotificationList, PageHeader, Pager, ResourceView],
   template: `
     <app-page-header title="Notifications" [subtitle]="store.unread() ? store.unread() + ' unread' : 'All read'">
-      <button type="button" class="btn" [attr.aria-pressed]="list.text('unreadOnly') === 'true'"
-        (click)="list.patch({ unreadOnly: list.text('unreadOnly') === 'true' ? null : 'true' })">
+      <button
+        type="button"
+        class="btn"
+        [attr.aria-pressed]="list.text('unreadOnly') === 'true'"
+        (click)="list.patch({ unreadOnly: list.text('unreadOnly') === 'true' ? null : 'true' })"
+      >
         {{ list.text('unreadOnly') === 'true' ? 'Show all' : 'Show unread only' }}
       </button>
-      <button type="button" class="btn" [disabled]="!store.unread()" (click)="readAll()"><app-icon name="check-check" [size]="16" /> Mark all as read</button>
+      <button type="button" class="btn" [disabled]="!store.unread()" (click)="readAll()">
+        <app-icon name="check-check" [size]="16" /> Mark all as read
+      </button>
     </app-page-header>
     <app-resource [of]="list.resource">
       @if (list.items().length) {

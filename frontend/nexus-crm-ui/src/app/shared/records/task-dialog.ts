@@ -21,8 +21,14 @@ interface TaskDialogData {
 @Component({
   imports: [FormDialog, TextField, SelectField, MemberField, RecordField],
   template: `
-    <app-form-dialog [title]="data.task ? 'Edit task' : 'New task'" [action]="data.task ? 'Save changes' : 'Create task'"
-      [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="data.task ? 'Edit task' : 'New task'"
+      [action]="data.task ? 'Save changes' : 'Create task'"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div class="form-grid">
         <app-text-field class="full" label="What needs to be done" [control]="form.controls.title" />
         <app-text-field label="Due" type="datetime-local" [control]="form.controls.dueAt" />
@@ -64,7 +70,9 @@ export class TaskDialog {
     priority: this.builder.control<TaskPriority>(this.data.task?.priority ?? 'Medium'),
     dueAt: [toLocalInput(this.data.task?.dueAt ?? null)],
     reminderAt: [toLocalInput(this.data.task?.reminderAt ?? null)],
-    assigneeId: this.builder.control<string | null>(this.data.task ? (this.data.task.assignee?.id ?? null) : (this.session.user()?.id ?? null)),
+    assigneeId: this.builder.control<string | null>(
+      this.data.task ? (this.data.task.assignee?.id ?? null) : (this.session.user()?.id ?? null),
+    ),
     lead: this.linked('Lead'),
     contact: this.linked('Contact'),
     company: this.linked('Company'),

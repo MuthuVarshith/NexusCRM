@@ -18,7 +18,12 @@ export interface Loadable {
   imports: [EmptyState, Skeleton],
   template: `
     @if (problem(); as problem) {
-      <app-empty icon="circle-alert" [title]="problem.status === 404 ? 'Not found' : 'This could not be loaded'" [text]="problem.message" role="alert">
+      <app-empty
+        icon="circle-alert"
+        [title]="problem.status === 404 ? 'Not found' : 'This could not be loaded'"
+        [text]="problem.message"
+        role="alert"
+      >
         @if (problem.status !== 404 && problem.status !== 403) {
           <button type="button" class="btn" (click)="retry()">Try again</button>
         }

@@ -37,7 +37,9 @@
                 <span class="sub">{{ deal.company?.name ?? deal.contact?.name }}</span>
               </td>
               <td class="num">{{ deal.value | money: deal.currency }}</td>
-              <td><app-badge [tone]="tone(deal)">{{ deal.stage.name }}</app-badge></td>
+              <td>
+                <app-badge [tone]="tone(deal)">{{ deal.stage.name }}</app-badge>
+              </td>
               <td class="num wide-only">{{ deal.probability }}%</td>
               <td class="wide-only">{{ deal.expectedCloseDate | date: 'mediumDate' }}</td>
               <td class="wide-only"><app-person [name]="deal.owner?.name" /></td>

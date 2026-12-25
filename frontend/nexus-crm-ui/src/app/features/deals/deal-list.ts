@@ -24,7 +24,21 @@ export const dealTone = (deal: Pick<Deal, 'status'>): Tone => ({ Open: 'info', W
 
 @Component({
   imports: [
-    DatePipe, RouterLink, Badge, Can, EmptyState, Filter, Icon, MemberFilter, MoneyPipe, PageHeader, Pager, PersonLabel, ResourceView, SearchBox, SortHeader,
+    DatePipe,
+    RouterLink,
+    Badge,
+    Can,
+    EmptyState,
+    Filter,
+    Icon,
+    MemberFilter,
+    MoneyPipe,
+    PageHeader,
+    Pager,
+    PersonLabel,
+    ResourceView,
+    SearchBox,
+    SortHeader,
   ],
   templateUrl: './deal-list.html',
 })
@@ -35,7 +49,10 @@ export class DealList {
   protected readonly tone = dealTone;
   protected readonly statuses = enumOptions(['Open', 'Won', 'Lost']);
   private readonly currency = inject(SessionStore).currency();
-  protected readonly values = [1000, 10_000, 50_000, 100_000].map((n) => ({ value: String(n), label: `${formatMoney(n, this.currency)} or more` }));
+  protected readonly values = [1000, 10_000, 50_000, 100_000].map((n) => ({
+    value: String(n),
+    label: `${formatMoney(n, this.currency)} or more`,
+  }));
   private readonly pipelines = toSignal(inject(DirectoryService).pipelines(), { initialValue: [] });
   protected readonly stages = computed(() =>
     this.pipelines().flatMap((pipeline, _i, all) =>

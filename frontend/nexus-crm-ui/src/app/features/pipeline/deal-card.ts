@@ -16,7 +16,9 @@ const DAY = 86_400_000;
     <div>
       <strong>{{ card().value | money: card().currency }}</strong>
       @if (card().expectedCloseDate; as date) {
-        <span [class.late]="late()" [title]="late() ? 'The expected close date has passed' : 'Expected close date'">{{ date | date: 'd MMM' }}</span>
+        <span [class.late]="late()" [title]="late() ? 'The expected close date has passed' : 'Expected close date'">{{
+          date | date: 'd MMM'
+        }}</span>
       }
       @if (card().owner; as owner) {
         <app-avatar [name]="owner.name" [size]="22" [title]="owner.name" />
@@ -78,6 +80,8 @@ const DAY = 86_400_000;
 export class DealCard {
   readonly card = input.required<BoardCard>();
   readonly open = input(true);
-  protected readonly late = computed(() => this.open() && (this.card().expectedCloseDate ?? '9999') < new Date().toISOString().slice(0, 10));
+  protected readonly late = computed(
+    () => this.open() && (this.card().expectedCloseDate ?? '9999') < new Date().toISOString().slice(0, 10),
+  );
   protected readonly idleDays = computed(() => Math.floor((Date.now() - new Date(this.card().stageChangedAt).getTime()) / DAY));
 }

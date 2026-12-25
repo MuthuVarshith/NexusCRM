@@ -14,8 +14,15 @@ export interface PathStep {
     <ol>
       @for (step of steps(); track step.id; let i = $index) {
         <li>
-          <button type="button" [class.done]="i < position()" [class.current]="i === position()" [class.lost]="lost() && i === position()"
-            [attr.aria-current]="i === position() ? 'step' : null" [disabled]="disabled() || i === position()" (click)="picked.emit(step.id)">
+          <button
+            type="button"
+            [class.done]="i < position()"
+            [class.current]="i === position()"
+            [class.lost]="lost() && i === position()"
+            [attr.aria-current]="i === position() ? 'step' : null"
+            [disabled]="disabled() || i === position()"
+            (click)="picked.emit(step.id)"
+          >
             @if (i < position()) {
               <app-icon name="check" [size]="14" />
             }

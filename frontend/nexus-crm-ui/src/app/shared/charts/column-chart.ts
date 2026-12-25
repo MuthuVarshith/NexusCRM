@@ -27,8 +27,15 @@ export function niceMax(value: number): number {
         }
         <div class="columns" (mouseleave)="active.set(null)">
           @for (point of points(); track point.label; let i = $index) {
-            <div class="slot" role="img" tabindex="0" [attr.aria-label]="point.label + ': ' + format()(point.value, false) + (point.note ? ', ' + point.note : '')"
-              (mouseenter)="active.set(i)" (focus)="active.set(i)" (blur)="active.set(null)">
+            <div
+              class="slot"
+              role="img"
+              tabindex="0"
+              [attr.aria-label]="point.label + ': ' + format()(point.value, false) + (point.note ? ', ' + point.note : '')"
+              (mouseenter)="active.set(i)"
+              (focus)="active.set(i)"
+              (blur)="active.set(null)"
+            >
               <div class="column" [class.dim]="active() !== null && active() !== i" [style.height.%]="(point.value / max()) * 100"></div>
               @if (active() === i) {
                 <div class="tip" [class.left]="i > points().length / 2" [style.bottom.%]="Math.min((point.value / max()) * 100, 70)">

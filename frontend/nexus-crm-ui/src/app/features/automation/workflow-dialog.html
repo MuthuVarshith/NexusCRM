@@ -1,4 +1,11 @@
-<app-form-dialog [title]="existing ? 'Edit workflow' : 'New workflow'" action="Save workflow" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+<app-form-dialog
+  [title]="existing ? 'Edit workflow' : 'New workflow'"
+  action="Save workflow"
+  [form]="form"
+  [saving]="saver.saving()"
+  [error]="saver.error()"
+  (submitted)="save()"
+>
   <div [formGroup]="form">
     <app-text-field label="Name" [control]="form.controls.name" />
     <app-text-field label="What it is for (optional)" [control]="form.controls.description" />
@@ -23,7 +30,9 @@
         } @else {
           <span></span>
         }
-        <button type="button" class="btn quiet icon" aria-label="Remove condition" (click)="conditions.removeAt(i)"><app-icon name="x" [size]="16" /></button>
+        <button type="button" class="btn quiet icon" aria-label="Remove condition" (click)="conditions.removeAt(i)">
+          <app-icon name="x" [size]="16" />
+        </button>
       </div>
     }
     <button type="button" class="btn small" (click)="addCondition()"><app-icon name="plus" [size]="15" /> Add condition</button>
@@ -39,10 +48,22 @@
           } @else {
             <span></span>
           }
-          <button type="button" class="btn quiet icon" aria-label="Remove action" [disabled]="actions.length === 1" (click)="actions.removeAt(i)"><app-icon name="x" [size]="16" /></button>
+          <button
+            type="button"
+            class="btn quiet icon"
+            aria-label="Remove action"
+            [disabled]="actions.length === 1"
+            (click)="actions.removeAt(i)"
+          >
+            <app-icon name="x" [size]="16" />
+          </button>
         </div>
         @if (action.getRawValue().type !== 'AssignOwner') {
-          <app-text-field [label]="action.getRawValue().type === 'CreateTask' ? 'Task title' : 'Message'" hint="{record} becomes the name of the lead, deal or task" [control]="action.controls.message" />
+          <app-text-field
+            [label]="action.getRawValue().type === 'CreateTask' ? 'Task title' : 'Message'"
+            hint="{record} becomes the name of the lead, deal or task"
+            [control]="action.controls.message"
+          />
         }
         @if (action.getRawValue().type === 'CreateTask') {
           <div class="form-grid">

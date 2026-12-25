@@ -13,7 +13,13 @@ import { FormMessage } from '../auth/form-message';
     <app-form-message [text]="saver.error()" />
     <form [formGroup]="form" (ngSubmit)="save()">
       <app-text-field label="Current password" type="password" autocomplete="current-password" [control]="form.controls.currentPassword" />
-      <app-text-field label="New password" type="password" autocomplete="new-password" hint="At least 10 characters. Other devices are signed out." [control]="form.controls.newPassword" />
+      <app-text-field
+        label="New password"
+        type="password"
+        autocomplete="new-password"
+        hint="At least 10 characters. Other devices are signed out."
+        [control]="form.controls.newPassword"
+      />
       <button type="submit" class="btn primary" [disabled]="saver.saving()">Change password</button>
     </form>
   `,

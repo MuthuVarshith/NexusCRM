@@ -28,7 +28,9 @@ describe('LeadForm', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const field = (label: string) =>
-      [...element.querySelectorAll('mat-form-field')].find((f) => f.querySelector('mat-label')?.textContent?.startsWith(label))!.querySelector('input')!;
+      [...element.querySelectorAll('mat-form-field')]
+        .find((f) => f.querySelector('mat-label')?.textContent?.startsWith(label))!
+        .querySelector('input')!;
     return {
       element,
       field,
@@ -58,14 +60,19 @@ describe('LeadForm', () => {
     const page = await render();
     page.fill('First name', 'Ada');
     page.fill('Last name', 'Moreau');
-    const duplicate = { status: 409, error: { code: 'duplicate', details: [{ id: '9', name: 'Ada Moreau', email: null, phone: null, matchedOn: 'Name' }] } };
+    const duplicate = {
+      status: 409,
+      error: { code: 'duplicate', details: [{ id: '9', name: 'Ada Moreau', email: null, phone: null, matchedOn: 'Name' }] },
+    };
     api.create.mockReturnValueOnce(throwError(() => new HttpErrorResponse(duplicate)));
     await page.click('Create lead');
     expect(page.element.textContent).toContain('Ada Moreau');
 
     api.create.mockReturnValueOnce(of({ id: '10' }));
     await page.click('Save as a separate record');
-    expect(api.create).toHaveBeenLastCalledWith(expect.objectContaining({ firstName: 'Ada', email: null, score: 50, allowDuplicate: true }));
+    expect(api.create).toHaveBeenLastCalledWith(
+      expect.objectContaining({ firstName: 'Ada', email: null, score: 50, allowDuplicate: true }),
+    );
     expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/leads', '10']);
   });
 

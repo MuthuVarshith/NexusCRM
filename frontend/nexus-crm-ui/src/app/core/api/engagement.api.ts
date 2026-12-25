@@ -12,8 +12,7 @@ export class ActivitiesApi {
   update = (id: string, body: m.SaveActivity) => this.http.put<void>(`${API}/activities/${id}`, body);
   createNote = (body: m.SaveNote) => this.http.post<{ id: string }>(`${API}/notes`, body);
   updateNote = (id: string, body: m.SaveNote) => this.http.put<void>(`${API}/notes/${id}`, body);
-  remove = (item: m.Activity) =>
-    this.http.delete<void>(`${API}/${item.type === 'Note' ? 'notes' : 'activities'}/${item.id}`);
+  remove = (item: m.Activity) => this.http.delete<void>(`${API}/${item.type === 'Note' ? 'notes' : 'activities'}/${item.id}`);
 }
 
 @Injectable({ providedIn: 'root' })

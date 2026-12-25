@@ -42,7 +42,12 @@ import { load } from '../../shared/ui/load';
         @if (recent.value()?.items?.length) {
           <app-notification-list [items]="recent.value()!.items" (opened)="open($event)" />
         } @else {
-          <app-empty class="compact" icon="bell" title="You are up to date" text="Assignments, reminders and automation messages appear here." />
+          <app-empty
+            class="compact"
+            icon="bell"
+            title="You are up to date"
+            text="Assignments, reminders and automation messages appear here."
+          />
         }
       </app-resource>
       <footer><a routerLink="/notifications" (click)="trigger().closeMenu()">See all notifications</a></footer>

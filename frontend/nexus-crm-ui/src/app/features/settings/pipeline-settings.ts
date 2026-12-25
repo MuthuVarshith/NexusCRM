@@ -88,7 +88,12 @@ export class PipelineSettings {
   }
 
   protected async remove(pipeline: Pipeline): Promise<void> {
-    const confirmed = await this.confirm.ask({ title: `Delete ${pipeline.name}?`, text: 'Only pipelines without deals can be deleted.', action: 'Delete pipeline', danger: true });
+    const confirmed = await this.confirm.ask({
+      title: `Delete ${pipeline.name}?`,
+      text: 'Only pipelines without deals can be deleted.',
+      action: 'Delete pipeline',
+      danger: true,
+    });
     if (!confirmed) return;
     try {
       await firstValueFrom(this.api.remove(pipeline.id));

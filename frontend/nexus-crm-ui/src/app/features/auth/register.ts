@@ -20,7 +20,13 @@ import { FormMessage } from './form-message';
         <app-text-field label="Last name" autocomplete="family-name" [control]="form.controls.lastName" />
       </div>
       <app-text-field label="Work email" type="email" autocomplete="username" [control]="form.controls.email" />
-      <app-text-field label="Password" type="password" autocomplete="new-password" hint="At least 10 characters" [control]="form.controls.password" />
+      <app-text-field
+        label="Password"
+        type="password"
+        autocomplete="new-password"
+        hint="At least 10 characters"
+        [control]="form.controls.password"
+      />
       <button type="submit" class="btn primary wide" [disabled]="saver.saving()">
         {{ saver.saving() ? 'Creating…' : 'Create organization' }}
       </button>

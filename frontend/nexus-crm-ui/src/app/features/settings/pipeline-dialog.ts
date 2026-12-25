@@ -27,7 +27,14 @@ const STARTING_STAGES: StageValue[] = [
 @Component({
   imports: [ReactiveFormsModule, CdkDrag, CdkDragHandle, CdkDropList, MatCheckboxModule, FormDialog, Icon, TextField],
   template: `
-    <app-form-dialog [title]="pipeline ? 'Edit pipeline' : 'New pipeline'" action="Save pipeline" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="pipeline ? 'Edit pipeline' : 'New pipeline'"
+      action="Save pipeline"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div [formGroup]="form">
         <app-text-field label="Name" [control]="form.controls.name" />
         <mat-checkbox formControlName="isDefault">New deals start in this pipeline</mat-checkbox>
@@ -36,16 +43,27 @@ const STARTING_STAGES: StageValue[] = [
           @for (stage of stages.controls; track stage; let i = $index) {
             <li cdkDrag [cdkDragDisabled]="stage.getRawValue().kind !== 'Open'">
               @if (stage.getRawValue().kind === 'Open') {
-                <button type="button" class="btn quiet small icon" cdkDragHandle aria-label="Drag to reorder, or use the arrow keys"
-                  (keydown.arrowup)="shift(i, -1, $event)" (keydown.arrowdown)="shift(i, 1, $event)">
+                <button
+                  type="button"
+                  class="btn quiet small icon"
+                  cdkDragHandle
+                  aria-label="Drag to reorder, or use the arrow keys"
+                  (keydown.arrowup)="shift(i, -1, $event)"
+                  (keydown.arrowdown)="shift(i, 1, $event)"
+                >
                   <app-icon name="grip-vertical" [size]="16" />
                 </button>
                 <app-text-field label="Stage" [control]="stage.controls.name" />
                 <app-text-field label="Probability in %" type="number" [control]="stage.controls.probability" />
-                <button type="button" class="btn quiet small icon" aria-label="Remove stage" (click)="stages.removeAt(i)"><app-icon name="x" [size]="16" /></button>
+                <button type="button" class="btn quiet small icon" aria-label="Remove stage" (click)="stages.removeAt(i)">
+                  <app-icon name="x" [size]="16" />
+                </button>
               } @else {
                 <span></span>
-                <app-text-field [label]="stage.getRawValue().kind === 'Won' ? 'Name for won' : 'Name for lost'" [control]="stage.controls.name" />
+                <app-text-field
+                  [label]="stage.getRawValue().kind === 'Won' ? 'Name for won' : 'Name for lost'"
+                  [control]="stage.controls.name"
+                />
               }
             </li>
           }

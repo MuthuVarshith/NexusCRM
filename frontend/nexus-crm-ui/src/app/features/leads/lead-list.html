@@ -11,8 +11,15 @@
   <app-member-filter *appCan="'ViewAllLeads'" [value]="list.text('ownerId')" (picked)="list.patch({ ownerId: $event, unassigned: null })" />
   <app-filter label="Score" [options]="scores" [value]="list.text('minScore')" (picked)="list.patch({ minScore: $event })" />
   @if (session.can('ViewAllLeads')) {
-    <button type="button" class="btn small" [attr.aria-pressed]="list.text('unassigned') === 'true'" [class.primary]="list.text('unassigned') === 'true'"
-      (click)="list.patch({ unassigned: list.text('unassigned') === 'true' ? null : 'true', ownerId: null })">Unassigned</button>
+    <button
+      type="button"
+      class="btn small"
+      [attr.aria-pressed]="list.text('unassigned') === 'true'"
+      [class.primary]="list.text('unassigned') === 'true'"
+      (click)="list.patch({ unassigned: list.text('unassigned') === 'true' ? null : 'true', ownerId: null })"
+    >
+      Unassigned
+    </button>
   }
   @if (list.isFiltered()) {
     <button type="button" class="btn quiet small" (click)="list.clear()">Clear</button>
@@ -40,7 +47,9 @@
         <thead>
           <tr>
             @if (session.can('UpdateLead')) {
-              <th class="tick"><input type="checkbox" aria-label="Select all on this page" [checked]="allSelected()" (change)="toggleAll()" /></th>
+              <th class="tick">
+                <input type="checkbox" aria-label="Select all on this page" [checked]="allSelected()" (change)="toggleAll()" />
+              </th>
             }
             <th appSort="name" [current]="sort()" (sorted)="list.patch({ sort: $event })">Name</th>
             <th>Status</th>
@@ -55,14 +64,21 @@
             <tr>
               @if (session.can('UpdateLead')) {
                 <td class="tick">
-                  <input type="checkbox" [attr.aria-label]="'Select ' + lead.firstName + ' ' + lead.lastName" [checked]="selected().has(lead.id)" (change)="toggle(lead.id)" />
+                  <input
+                    type="checkbox"
+                    [attr.aria-label]="'Select ' + lead.firstName + ' ' + lead.lastName"
+                    [checked]="selected().has(lead.id)"
+                    (change)="toggle(lead.id)"
+                  />
                 </td>
               }
               <td>
                 <a class="primary-cell" [routerLink]="lead.id">{{ lead.firstName }} {{ lead.lastName }}</a>
                 <span class="sub">{{ lead.companyName ?? lead.email ?? lead.phone }}</span>
               </td>
-              <td><app-badge [tone]="tones[lead.status]">{{ lead.status }}</app-badge></td>
+              <td>
+                <app-badge [tone]="tones[lead.status]">{{ lead.status }}</app-badge>
+              </td>
               <td class="num">{{ lead.score }}</td>
               <td class="wide-only">{{ lead.source | humanize }}</td>
               <td class="wide-only"><app-person [name]="lead.owner?.name" /></td>

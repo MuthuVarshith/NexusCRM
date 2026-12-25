@@ -18,14 +18,24 @@ import { load } from '../../shared/ui/load';
     <app-resource class="page-body" [of]="roles" [rows]="8">
       <div class="tabs" role="group" aria-label="Role">
         @for (role of roles.value(); track role.role) {
-          <button type="button" class="btn small" [class.primary]="role.role === selected()" [attr.aria-pressed]="role.role === selected()" (click)="selected.set(role.role)">
+          <button
+            type="button"
+            class="btn small"
+            [class.primary]="role.role === selected()"
+            [attr.aria-pressed]="role.role === selected()"
+            (click)="selected.set(role.role)"
+          >
             {{ role.role | humanize }}
           </button>
         }
       </div>
       @if (!editable()) {
         <p class="muted">
-          {{ selected() === 'Owner' ? 'Owners can always do everything, so that nobody gets locked out.' : 'You can see this role but not change it.' }}
+          {{
+            selected() === 'Owner'
+              ? 'Owners can always do everything, so that nobody gets locked out.'
+              : 'You can see this role but not change it.'
+          }}
         </p>
       }
       <div class="groups">
@@ -33,14 +43,21 @@ import { load } from '../../shared/ui/load';
           <fieldset [disabled]="!editable()">
             <legend>{{ group.name }}</legend>
             @for (permission of group.items; track permission.name) {
-              <mat-checkbox [checked]="draft().has(permission.name)" [disabled]="!editable()" (change)="toggle(permission.name, $event.checked)">{{ permission.label }}</mat-checkbox>
+              <mat-checkbox
+                [checked]="draft().has(permission.name)"
+                [disabled]="!editable()"
+                (change)="toggle(permission.name, $event.checked)"
+                >{{ permission.label }}</mat-checkbox
+              >
             }
           </fieldset>
         }
       </div>
       @if (dirty()) {
         <footer>
-          <button type="button" class="btn primary" [disabled]="saving()" (click)="save()">Save changes to {{ selected() | humanize }}</button>
+          <button type="button" class="btn primary" [disabled]="saving()" (click)="save()">
+            Save changes to {{ selected() | humanize }}
+          </button>
           <button type="button" class="btn" (click)="roles.reload()">Discard</button>
         </footer>
       }

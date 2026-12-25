@@ -16,7 +16,22 @@ import { ContactDialog } from './contact-dialog';
 import { load } from '../../shared/ui/load';
 
 @Component({
-  imports: [RouterLink, AgoPipe, Badge, Can, EmptyState, Filter, Icon, MemberFilter, PageHeader, Pager, PersonLabel, ResourceView, SearchBox, SortHeader],
+  imports: [
+    RouterLink,
+    AgoPipe,
+    Badge,
+    Can,
+    EmptyState,
+    Filter,
+    Icon,
+    MemberFilter,
+    PageHeader,
+    Pager,
+    PersonLabel,
+    ResourceView,
+    SearchBox,
+    SortHeader,
+  ],
   templateUrl: './contact-list.html',
   styles: `
     .tags {
@@ -37,7 +52,9 @@ export class ContactList {
     return page ? `${page.totalCount.toLocaleString()} ${page.totalCount === 1 ? 'person' : 'people'}` : null;
   });
   private readonly allTags = load({ stream: () => this.api.tags(), defaultValue: [] });
-  protected readonly tags = computed(() => (this.allTags.hasValue() ? this.allTags.value() : []).map((tag) => ({ value: tag, label: tag })));
+  protected readonly tags = computed(() =>
+    (this.allTags.hasValue() ? this.allTags.value() : []).map((tag) => ({ value: tag, label: tag })),
+  );
 
   protected async create(): Promise<void> {
     const contact = await ContactDialog.open(this.dialog);

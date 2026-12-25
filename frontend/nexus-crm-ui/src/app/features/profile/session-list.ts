@@ -11,8 +11,21 @@ import { load } from '../../shared/ui/load';
 /** "Chrome on Windows" from a user agent, which is as much as people can use to recognize a device. */
 export function deviceName(userAgent: string | null): string {
   if (!userAgent) return 'Unknown device';
-  const browser = [['Edg/', 'Edge'], ['OPR/', 'Opera'], ['Firefox/', 'Firefox'], ['Chrome/', 'Chrome'], ['Safari/', 'Safari']].find(([key]) => userAgent.includes(key));
-  const system = [['iPhone', 'iPhone'], ['iPad', 'iPad'], ['Android', 'Android'], ['Windows', 'Windows'], ['Mac OS', 'Mac'], ['Linux', 'Linux']].find(([key]) => userAgent.includes(key));
+  const browser = [
+    ['Edg/', 'Edge'],
+    ['OPR/', 'Opera'],
+    ['Firefox/', 'Firefox'],
+    ['Chrome/', 'Chrome'],
+    ['Safari/', 'Safari'],
+  ].find(([key]) => userAgent.includes(key));
+  const system = [
+    ['iPhone', 'iPhone'],
+    ['iPad', 'iPad'],
+    ['Android', 'Android'],
+    ['Windows', 'Windows'],
+    ['Mac OS', 'Mac'],
+    ['Linux', 'Linux'],
+  ].find(([key]) => userAgent.includes(key));
   return [browser?.[1] ?? 'Browser', system?.[1]].filter(Boolean).join(' on ');
 }
 
@@ -24,7 +37,9 @@ export function deviceName(userAgent: string | null): string {
       <ul>
         @for (session of sessions.value(); track session.id) {
           <li>
-            <span>{{ name(session.userAgent) }}<small>{{ session.ipAddress }}, active {{ session.lastSeenAt | ago }}</small></span>
+            <span
+              >{{ name(session.userAgent) }}<small>{{ session.ipAddress }}, active {{ session.lastSeenAt | ago }}</small></span
+            >
             @if (session.isCurrent) {
               <app-badge tone="brand">This device</app-badge>
             } @else {

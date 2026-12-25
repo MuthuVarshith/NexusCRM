@@ -6,7 +6,8 @@ import type { ImportResult } from '../../core/api/models';
 import { ApiError } from '../../core/http/api-error';
 import { Icon } from '../../shared/ui/icon';
 
-const TEMPLATE = 'First name,Last name,Email,Phone,Company,Job title,Source,Industry,Location,Score\nAda,Example,ada@example.com,,Example Ltd,CTO,Referral,Software,Oslo,70\n';
+const TEMPLATE =
+  'First name,Last name,Email,Phone,Company,Job title,Source,Industry,Location,Score\nAda,Example,ada@example.com,,Example Ltd,CTO,Referral,Software,Oslo,70\n';
 
 @Component({
   imports: [MatDialogModule, Icon],
@@ -14,12 +15,17 @@ const TEMPLATE = 'First name,Last name,Email,Phone,Company,Job title,Source,Indu
     <h2 mat-dialog-title>Import leads</h2>
     <mat-dialog-content>
       @if (result(); as result) {
-        <p class="outcome"><app-icon name="circle-check" [size]="20" /> {{ result.imported }} imported, {{ result.duplicates }} skipped because they already exist.</p>
+        <p class="outcome">
+          <app-icon name="circle-check" [size]="20" /> {{ result.imported }} imported, {{ result.duplicates }} skipped because they already
+          exist.
+        </p>
         @if (result.errors.length) {
           <p>These lines were left out. Correct them and import the file again; leads that made it are recognized as duplicates.</p>
           <ul class="errors">
             @for (error of result.errors; track error.line) {
-              <li><strong>Line {{ error.line }}</strong> {{ error.message }}</li>
+              <li>
+                <strong>Line {{ error.line }}</strong> {{ error.message }}
+              </li>
             }
           </ul>
         }
@@ -28,7 +34,13 @@ const TEMPLATE = 'First name,Last name,Email,Phone,Company,Job title,Source,Indu
           Choose a CSV file of up to 2 MB. The first line names the columns; “First name” and “Last name” are needed.
           <a [href]="template" download="leads-template.csv">Download a template</a>
         </p>
-        <label class="drop" [class.over]="over()" (dragover)="$event.preventDefault(); over.set(true)" (dragleave)="over.set(false)" (drop)="dropped($event)">
+        <label
+          class="drop"
+          [class.over]="over()"
+          (dragover)="$event.preventDefault(); over.set(true)"
+          (dragleave)="over.set(false)"
+          (drop)="dropped($event)"
+        >
           <input type="file" accept=".csv,text/csv" class="visually-hidden" (change)="choose($any($event.target).files[0])" />
           <app-icon name="upload" [size]="22" />
           <span>{{ file()?.name ?? 'Drop the file here, or click to choose it' }}</span>
@@ -43,7 +55,9 @@ const TEMPLATE = 'First name,Last name,Email,Phone,Company,Job title,Source,Indu
         <button type="button" class="btn primary" [mat-dialog-close]="true">Done</button>
       } @else {
         <button type="button" class="btn" mat-dialog-close>Cancel</button>
-        <button type="button" class="btn primary" [disabled]="!file() || busy()" (click)="upload()">{{ busy() ? 'Importing…' : 'Import leads' }}</button>
+        <button type="button" class="btn primary" [disabled]="!file() || busy()" (click)="upload()">
+          {{ busy() ? 'Importing…' : 'Import leads' }}
+        </button>
       }
     </mat-dialog-actions>
   `,
@@ -101,7 +115,9 @@ export class ImportDialog {
   }
 
   protected choose(file: File | undefined): void {
-    this.problem.set(file && !file.name.toLowerCase().endsWith('.csv') ? 'This is not a CSV file. Save your spreadsheet as CSV first.' : null);
+    this.problem.set(
+      file && !file.name.toLowerCase().endsWith('.csv') ? 'This is not a CSV file. Save your spreadsheet as CSV first.' : null,
+    );
     this.file.set(file && !this.problem() ? file : null);
   }
 

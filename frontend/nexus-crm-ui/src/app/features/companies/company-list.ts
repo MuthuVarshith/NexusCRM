@@ -17,7 +17,22 @@ import { SortHeader } from '../../shared/ui/sort-header';
 import { CompanyDialog } from './company-dialog';
 
 @Component({
-  imports: [DecimalPipe, RouterLink, Can, EmptyState, Filter, Icon, MemberFilter, MoneyPipe, PageHeader, Pager, PersonLabel, ResourceView, SearchBox, SortHeader],
+  imports: [
+    DecimalPipe,
+    RouterLink,
+    Can,
+    EmptyState,
+    Filter,
+    Icon,
+    MemberFilter,
+    MoneyPipe,
+    PageHeader,
+    Pager,
+    PersonLabel,
+    ResourceView,
+    SearchBox,
+    SortHeader,
+  ],
   templateUrl: './company-list.html',
 })
 export class CompanyList {

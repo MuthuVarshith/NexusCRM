@@ -96,7 +96,10 @@ export class TeamPage {
       });
       if (!confirmed) return;
     }
-    await this.attempt(this.api.updateMember(member.userId, member.role, isActive), `${member.name} is ${isActive ? 'active again' : 'deactivated'}.`);
+    await this.attempt(
+      this.api.updateMember(member.userId, member.role, isActive),
+      `${member.name} is ${isActive ? 'active again' : 'deactivated'}.`,
+    );
   }
 
   protected async invite(): Promise<void> {
@@ -118,7 +121,12 @@ export class TeamPage {
   }
 
   protected async removeTeam(team: Team): Promise<void> {
-    const confirmed = await this.confirm.ask({ title: `Delete ${team.name}?`, text: 'Its members stay in the organization.', action: 'Delete team', danger: true });
+    const confirmed = await this.confirm.ask({
+      title: `Delete ${team.name}?`,
+      text: 'Its members stay in the organization.',
+      action: 'Delete team',
+      danger: true,
+    });
     if (confirmed) await this.attempt(this.api.removeTeam(team.id), 'Team deleted.');
   }
 

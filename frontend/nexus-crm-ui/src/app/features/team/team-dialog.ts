@@ -16,7 +16,14 @@ import { createSaver } from '../../shared/forms/save';
 @Component({
   imports: [ReactiveFormsModule, MatFormFieldModule, MatSelectModule, FormDialog, SelectField, TextField],
   template: `
-    <app-form-dialog [title]="team ? 'Edit team' : 'New team'" action="Save team" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="team ? 'Edit team' : 'New team'"
+      action="Save team"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div class="form-grid">
         <app-text-field class="full" label="Name" [control]="form.controls.name" />
         <app-text-field class="full" label="Description" [control]="form.controls.description" />
@@ -52,7 +59,9 @@ export class TeamDialog {
   });
   private readonly chosen = toSignal(this.form.controls.memberIds.valueChanges, { initialValue: this.form.controls.memberIds.value });
   protected readonly candidates = computed(() =>
-    this.members().filter((m) => this.chosen().includes(m.id)).map((m) => ({ value: m.id, label: m.name })),
+    this.members()
+      .filter((m) => this.chosen().includes(m.id))
+      .map((m) => ({ value: m.id, label: m.name })),
   );
   protected readonly saver = createSaver(this.form);
 

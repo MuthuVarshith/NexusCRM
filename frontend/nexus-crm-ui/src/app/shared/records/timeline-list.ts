@@ -60,7 +60,12 @@ const ICONS: Record<Activity['type'], string> = {
             }
           </div>
           @if (item.canEdit) {
-            <button type="button" class="btn quiet small icon" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + (item.subject ?? 'note')">
+            <button
+              type="button"
+              class="btn quiet small icon"
+              [matMenuTriggerFor]="menu"
+              [attr.aria-label]="'Actions for ' + (item.subject ?? 'note')"
+            >
               <app-icon name="ellipsis" [size]="16" />
             </button>
             <mat-menu #menu="matMenu">
@@ -180,7 +185,15 @@ export class TimelineList {
 
   protected async remove(item: Activity): Promise<void> {
     const what = item.type === 'Note' ? 'note' : 'activity';
-    if (!(await this.confirm.ask({ title: `Delete this ${what}?`, text: 'It disappears from the timeline of every linked record.', action: `Delete ${what}`, danger: true }))) return;
+    if (
+      !(await this.confirm.ask({
+        title: `Delete this ${what}?`,
+        text: 'It disappears from the timeline of every linked record.',
+        action: `Delete ${what}`,
+        danger: true,
+      }))
+    )
+      return;
     try {
       await firstValueFrom(this.api.remove(item));
       this.changed.emit();

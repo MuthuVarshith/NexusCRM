@@ -15,10 +15,14 @@ import { PipelineSettings } from './pipeline-settings';
         <mat-tab label="Organization"><app-organization-form class="page-body" /></mat-tab>
       }
       @if (session.can('ManagePipelines')) {
-        <mat-tab label="Pipelines"><ng-template matTabContent><app-pipeline-settings class="page-body" /></ng-template></mat-tab>
+        <mat-tab label="Pipelines"
+          ><ng-template matTabContent><app-pipeline-settings class="page-body" /></ng-template
+        ></mat-tab>
       }
       @if (session.can('ViewAuditLog')) {
-        <mat-tab label="Audit log"><ng-template matTabContent><app-audit-log /></ng-template></mat-tab>
+        <mat-tab label="Audit log"
+          ><ng-template matTabContent><app-audit-log /></ng-template
+        ></mat-tab>
       }
     </mat-tab-group>
   `,

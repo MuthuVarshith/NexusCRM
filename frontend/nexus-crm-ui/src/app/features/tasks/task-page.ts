@@ -24,7 +24,9 @@ const VIEWS = [
   imports: [Can, EmptyState, Filter, Icon, MemberFilter, PageHeader, Pager, ResourceView, SearchBox, TaskList],
   template: `
     <app-page-header title="Tasks">
-      <button type="button" class="btn primary" *appCan="'ManageTasks'" (click)="create()"><app-icon name="plus" [size]="16" /> New task</button>
+      <button type="button" class="btn primary" *appCan="'ManageTasks'" (click)="create()">
+        <app-icon name="plus" [size]="16" /> New task
+      </button>
     </app-page-header>
     <div class="filters">
       <div class="views" role="group" aria-label="Show">
@@ -42,7 +44,11 @@ const VIEWS = [
       @if (list.items().length) {
         <app-task-list [tasks]="list.items()" [showAssignee]="true" (changed)="list.reload()" />
       } @else {
-        <app-empty icon="square-check" [title]="current().empty" text="Tasks keep follow-ups from slipping. Add one here or on any lead, contact, company or deal." />
+        <app-empty
+          icon="square-check"
+          [title]="current().empty"
+          text="Tasks keep follow-ups from slipping. Add one here or on any lead, contact, company or deal."
+        />
       }
     </app-resource>
     @if (list.page(); as page) {

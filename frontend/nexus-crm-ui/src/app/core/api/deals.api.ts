@@ -32,6 +32,5 @@ export class PipelinesApi {
   create = (body: m.SavePipeline) => this.http.post<m.Pipeline>(this.url, body);
   update = (id: string, body: m.SavePipeline) => this.http.put<m.Pipeline>(`${this.url}/${id}`, body);
   remove = (id: string) => this.http.delete<void>(`${this.url}/${id}`);
-  board = (id: string, ownerId: string | null) =>
-    this.http.get<m.Board>(`${this.url}/${id}/board`, { params: toParams({ ownerId }) });
+  board = (id: string, ownerId: string | null) => this.http.get<m.Board>(`${this.url}/${id}/board`, { params: toParams({ ownerId }) });
 }

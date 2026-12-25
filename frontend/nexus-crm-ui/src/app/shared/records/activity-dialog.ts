@@ -23,8 +23,14 @@ interface ActivityDialogData {
 @Component({
   imports: [FormDialog, TextField, SelectField, RecordField],
   template: `
-    <app-form-dialog [title]="data.item ? 'Edit activity' : 'Log activity'" [action]="data.item ? 'Save changes' : 'Log activity'"
-      [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="data.item ? 'Edit activity' : 'Log activity'"
+      [action]="data.item ? 'Save changes' : 'Log activity'"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div class="form-grid">
         <app-select-field label="Type" [options]="types" [control]="form.controls.type" />
         <app-text-field label="When" type="datetime-local" [control]="form.controls.occurredAt" />
@@ -58,7 +64,10 @@ export class ActivityDialog {
     subject: [this.data.item?.subject ?? '', [Validators.required, Validators.maxLength(300)]],
     details: [this.data.item?.details ?? '', Validators.maxLength(8000)],
     occurredAt: [toLocalInput(this.data.item?.occurredAt ?? new Date()), Validators.required],
-    durationMinutes: this.builder.control<number | null>(this.data.item?.durationMinutes ?? null, [Validators.min(1), Validators.max(1440)]),
+    durationMinutes: this.builder.control<number | null>(this.data.item?.durationMinutes ?? null, [
+      Validators.min(1),
+      Validators.max(1440),
+    ]),
     kind: this.builder.control<RecordRef['type']>((this.kinds[0]?.value as RecordRef['type'] | undefined) ?? 'Contact'),
     target: this.builder.control<Person | null>(null),
   });

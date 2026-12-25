@@ -25,7 +25,13 @@ import { load } from '../../shared/ui/load';
               <app-text-field label="First name" autocomplete="given-name" [control]="form.controls.firstName" />
               <app-text-field label="Last name" autocomplete="family-name" [control]="form.controls.lastName" />
             </div>
-            <app-text-field label="Choose a password" type="password" autocomplete="new-password" hint="At least 10 characters" [control]="form.controls.password" />
+            <app-text-field
+              label="Choose a password"
+              type="password"
+              autocomplete="new-password"
+              hint="At least 10 characters"
+              [control]="form.controls.password"
+            />
             <button type="submit" class="btn primary wide" [disabled]="saver.saving()">Join organization</button>
           </form>
         } @else if (isInvitee()) {

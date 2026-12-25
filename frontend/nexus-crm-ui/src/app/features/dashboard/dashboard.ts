@@ -89,12 +89,54 @@ export class DashboardPage {
     if (!d) return [];
     const t = d.totals;
     const all = [
-      { label: 'New leads', value: String(t.newLeads), note: `${t.totalLeads} in total`, link: '/leads', query: { sort: '-createdAt' }, show: this.session.can('ViewOwnLeads', 'ViewAllLeads') },
-      { label: 'Qualified leads', value: String(t.qualifiedLeads), note: `${t.convertedLeads} converted`, link: '/leads', query: { status: 'Qualified' }, show: this.session.can('ViewOwnLeads', 'ViewAllLeads') },
-      { label: 'Lead conversion', value: `${t.leadConversionRate}%`, note: 'of leads created in the period', link: '/leads', query: { status: 'Converted' }, show: this.session.can('ViewOwnLeads', 'ViewAllLeads') },
-      { label: 'Won', value: formatMoney(t.wonValue, d.currency, true), note: `${t.wonDeals} won, ${t.lostDeals} lost`, link: '/deals', query: { status: 'Won' }, show: this.session.can('ViewOwnDeals', 'ViewAllDeals') },
-      { label: 'Win rate', value: `${t.winRate}%`, note: 'of deals closed in the period', link: '/deals', query: { status: 'Lost' }, show: this.session.can('ViewOwnDeals', 'ViewAllDeals') },
-      { label: 'Customers', value: String(t.totalCompanies), note: `${t.totalContacts} contacts`, link: '/companies', query: {}, show: this.session.can('ViewCustomers') },
+      {
+        label: 'New leads',
+        value: String(t.newLeads),
+        note: `${t.totalLeads} in total`,
+        link: '/leads',
+        query: { sort: '-createdAt' },
+        show: this.session.can('ViewOwnLeads', 'ViewAllLeads'),
+      },
+      {
+        label: 'Qualified leads',
+        value: String(t.qualifiedLeads),
+        note: `${t.convertedLeads} converted`,
+        link: '/leads',
+        query: { status: 'Qualified' },
+        show: this.session.can('ViewOwnLeads', 'ViewAllLeads'),
+      },
+      {
+        label: 'Lead conversion',
+        value: `${t.leadConversionRate}%`,
+        note: 'of leads created in the period',
+        link: '/leads',
+        query: { status: 'Converted' },
+        show: this.session.can('ViewOwnLeads', 'ViewAllLeads'),
+      },
+      {
+        label: 'Won',
+        value: formatMoney(t.wonValue, d.currency, true),
+        note: `${t.wonDeals} won, ${t.lostDeals} lost`,
+        link: '/deals',
+        query: { status: 'Won' },
+        show: this.session.can('ViewOwnDeals', 'ViewAllDeals'),
+      },
+      {
+        label: 'Win rate',
+        value: `${t.winRate}%`,
+        note: 'of deals closed in the period',
+        link: '/deals',
+        query: { status: 'Lost' },
+        show: this.session.can('ViewOwnDeals', 'ViewAllDeals'),
+      },
+      {
+        label: 'Customers',
+        value: String(t.totalCompanies),
+        note: `${t.totalContacts} contacts`,
+        link: '/companies',
+        query: {},
+        show: this.session.can('ViewCustomers'),
+      },
     ];
     return all.filter((figure) => figure.show);
   });

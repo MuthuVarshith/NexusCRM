@@ -65,7 +65,9 @@ export class LeadDetail {
     const status = this.lead.value()?.status;
     // "Unqualified" is a way out rather than a step on the way.
     const path: LeadStatus[] =
-      status === 'Unqualified' ? ['New', 'Contacted', 'Unqualified', 'Qualified'] : ['New', 'Contacted', 'Qualified', status === 'Converted' ? 'Converted' : 'Unqualified'];
+      status === 'Unqualified'
+        ? ['New', 'Contacted', 'Unqualified', 'Qualified']
+        : ['New', 'Contacted', 'Qualified', status === 'Converted' ? 'Converted' : 'Unqualified'];
     return path.map((step) => ({ id: step, label: step }));
   });
 

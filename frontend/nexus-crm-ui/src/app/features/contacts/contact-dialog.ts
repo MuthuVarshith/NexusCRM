@@ -21,8 +21,14 @@ interface ContactDialogData {
 @Component({
   imports: [DuplicateNotice, FormDialog, MemberField, RecordField, TextField],
   template: `
-    <app-form-dialog [title]="data.contact ? 'Edit contact' : 'New contact'" [action]="data.contact ? 'Save changes' : 'Create contact'"
-      [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save(false)">
+    <app-form-dialog
+      [title]="data.contact ? 'Edit contact' : 'New contact'"
+      [action]="data.contact ? 'Save changes' : 'Create contact'"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save(false)"
+    >
       <app-duplicate-notice [matches]="duplicates()" (accepted)="save(true)" />
       <div class="form-grid">
         <app-text-field label="First name" [control]="form.controls.firstName" />
@@ -55,7 +61,9 @@ export class ContactDialog {
     phone: [this.data.contact?.phone ?? '', phoneValidator],
     jobTitle: [this.data.contact?.jobTitle ?? '', Validators.maxLength(150)],
     company: this.builder.control<Person | null>(this.data.contact?.company ?? this.data.company ?? null),
-    ownerId: this.builder.control<string | null>(this.data.contact ? (this.data.contact.owner?.id ?? null) : (inject(SessionStore).user()?.id ?? null)),
+    ownerId: this.builder.control<string | null>(
+      this.data.contact ? (this.data.contact.owner?.id ?? null) : (inject(SessionStore).user()?.id ?? null),
+    ),
     tags: [this.data.contact?.tags.join(', ') ?? ''],
     address: addressGroup(this.builder, this.data.contact?.address),
   });
@@ -74,7 +82,10 @@ export class ContactDialog {
       jobTitle: orNull(value.jobTitle),
       companyId: company?.id ?? null,
       address: addressValue(address),
-      tags: tags.split(',').map((tag) => tag.trim()).filter(Boolean),
+      tags: tags
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean),
       allowDuplicate,
       version: this.data.contact?.version ?? 0,
     };

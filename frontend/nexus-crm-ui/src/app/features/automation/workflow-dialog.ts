@@ -5,7 +5,14 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dial
 import { firstValueFrom, Observable } from 'rxjs';
 import { WorkflowsApi } from '../../core/api/insights.api';
 import type {
-  ConditionOperator, CrmEvent, TaskPriority, Workflow, WorkflowAction, WorkflowActionType, WorkflowCondition, WorkflowRecipient,
+  ConditionOperator,
+  CrmEvent,
+  TaskPriority,
+  Workflow,
+  WorkflowAction,
+  WorkflowActionType,
+  WorkflowCondition,
+  WorkflowRecipient,
 } from '../../core/api/models';
 import { DirectoryService } from '../../core/services/directory.service';
 import { orNull } from '../../shared/forms/errors';

@@ -23,7 +23,13 @@ const RECORDS = ['Lead', 'Contact', 'Company', 'Deal', 'CrmTask', 'Pipeline', 'W
         <div class="table-scroll">
           <table class="data">
             <thead>
-              <tr><th>When</th><th>Who</th><th>What</th><th class="wide-only">Changes</th><th class="wide-only">Reference</th></tr>
+              <tr>
+                <th>When</th>
+                <th>Who</th>
+                <th>What</th>
+                <th class="wide-only">Changes</th>
+                <th class="wide-only">Reference</th>
+              </tr>
             </thead>
             <tbody>
               @for (entry of log.value()!.items; track entry.id) {
@@ -62,7 +68,8 @@ export class AuditLog {
   private readonly api = inject(InsightsApi);
   protected readonly records = enumOptions(RECORDS).map((option) => ({
     ...option,
-    label: ({ CrmTask: 'Task', Tenant: 'Organization', TenantMembership: 'Member' } as Record<string, string>)[option.value] ?? option.label,
+    label:
+      ({ CrmTask: 'Task', Tenant: 'Organization', TenantMembership: 'Member' } as Record<string, string>)[option.value] ?? option.label,
   }));
   protected readonly entity = signal<string | null>(null);
   protected readonly user = signal<string | null>(null);

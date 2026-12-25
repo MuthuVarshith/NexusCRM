@@ -17,8 +17,7 @@ import { ToastService } from '../services/toast.service';
     </button>
     <mat-menu #menu="matMenu" xPosition="before">
       <div class="who">
-        <strong>{{ session.name() }}</strong
-        ><span>{{ session.user()?.email }}</span>
+        <strong>{{ session.name() }}</strong><span>{{ session.user()?.email }}</span>
       </div>
       <a mat-menu-item routerLink="/profile"
         ><span class="option"><app-icon name="user" [size]="16" /> Your profile</span></a

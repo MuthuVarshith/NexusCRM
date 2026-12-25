@@ -18,8 +18,14 @@ interface CompanyDialogData {
 @Component({
   imports: [FormDialog, MemberField, TextField],
   template: `
-    <app-form-dialog [title]="data.company ? 'Edit company' : 'New company'" [action]="data.company ? 'Save changes' : 'Create company'"
-      [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="data.company ? 'Edit company' : 'New company'"
+      [action]="data.company ? 'Save changes' : 'Create company'"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div class="form-grid">
         <app-text-field class="full" label="Name" [control]="form.controls.name" />
         <app-text-field label="Website" type="url" [control]="form.controls.website" />
@@ -53,7 +59,9 @@ export class CompanyDialog {
     annualRevenue: this.builder.control<number | null>(this.data.company?.annualRevenue ?? null, Validators.min(0)),
     email: [this.data.company?.email ?? '', Validators.email],
     phone: [this.data.company?.phone ?? '', phoneValidator],
-    ownerId: this.builder.control<string | null>(this.data.company ? (this.data.company.owner?.id ?? null) : (this.session.user()?.id ?? null)),
+    ownerId: this.builder.control<string | null>(
+      this.data.company ? (this.data.company.owner?.id ?? null) : (this.session.user()?.id ?? null),
+    ),
     description: [this.data.company?.description ?? '', Validators.maxLength(4000)],
     address: addressGroup(this.builder, this.data.company?.address),
   });

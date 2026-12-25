@@ -10,29 +10,37 @@
       <input type="date" aria-label="To" [value]="to()" (change)="to.set($any($event.target).value)" />
     </div>
   }
-  <button type="button" class="btn icon" aria-label="Refresh numbers" (click)="refresh()"><app-icon name="refresh-cw" [size]="16" /></button>
+  <button type="button" class="btn icon" aria-label="Refresh numbers" (click)="refresh()">
+    <app-icon name="refresh-cw" [size]="16" />
+  </button>
 </app-page-header>
 
 <app-resource class="page-body" [of]="data" [rows]="10">
   @if (data.value(); as d) {
     @if (seesDeals) {
-    <section class="pipeline" aria-labelledby="pipeline-title">
-      <header>
-        <div>
-          <h2 id="pipeline-title">{{ d.isTeamView ? 'Open pipeline' : 'Your open pipeline' }}</h2>
-          <p class="headline">{{ d.totals.openPipelineValue | money: d.currency }}</p>
-          <p class="muted">
-            {{ d.totals.activeDeals }} open {{ d.totals.activeDeals === 1 ? 'deal' : 'deals' }}. Weighted by probability, {{ d.totals.weightedPipelineValue | money: d.currency }}.
-          </p>
-        </div>
-        <a class="btn" routerLink="/pipeline">Open board</a>
-      </header>
-      @if (d.totals.activeDeals) {
-        <app-ribbon [parts]="stages()" [currency]="d.currency" />
-      } @else {
-        <app-empty class="compact" icon="handshake" title="No open deals" text="Create a deal or convert a qualified lead to start the pipeline." />
-      }
-    </section>
+      <section class="pipeline" aria-labelledby="pipeline-title">
+        <header>
+          <div>
+            <h2 id="pipeline-title">{{ d.isTeamView ? 'Open pipeline' : 'Your open pipeline' }}</h2>
+            <p class="headline">{{ d.totals.openPipelineValue | money: d.currency }}</p>
+            <p class="muted">
+              {{ d.totals.activeDeals }} open {{ d.totals.activeDeals === 1 ? 'deal' : 'deals' }}. Weighted by probability,
+              {{ d.totals.weightedPipelineValue | money: d.currency }}.
+            </p>
+          </div>
+          <a class="btn" routerLink="/pipeline">Open board</a>
+        </header>
+        @if (d.totals.activeDeals) {
+          <app-ribbon [parts]="stages()" [currency]="d.currency" />
+        } @else {
+          <app-empty
+            class="compact"
+            icon="handshake"
+            title="No open deals"
+            text="Create a deal or convert a qualified lead to start the pipeline."
+          />
+        }
+      </section>
     }
 
     <section class="figures" aria-label="Key figures">
@@ -46,20 +54,20 @@
     </section>
 
     @if (seesDeals) {
-    <div class="split">
-      <section aria-labelledby="revenue-title">
-        <h2 id="revenue-title">Won deals by month</h2>
-        <p class="muted">Last 12 months, in {{ d.currency }}</p>
-        <app-column-chart [points]="revenue()" [format]="money()" />
-      </section>
-      @if (d.representatives.length) {
-        <section aria-labelledby="people-title">
-          <h2 id="people-title">Won per person</h2>
-          <p class="muted">{{ period() }}</p>
-          <app-bar-list class="bars" [points]="people()" [format]="money()" />
+      <div class="split">
+        <section aria-labelledby="revenue-title">
+          <h2 id="revenue-title">Won deals by month</h2>
+          <p class="muted">Last 12 months, in {{ d.currency }}</p>
+          <app-column-chart [points]="revenue()" [format]="money()" />
         </section>
-      }
-    </div>
+        @if (d.representatives.length) {
+          <section aria-labelledby="people-title">
+            <h2 id="people-title">Won per person</h2>
+            <p class="muted">{{ period() }}</p>
+            <app-bar-list class="bars" [points]="people()" [format]="money()" />
+          </section>
+        }
+      </div>
     }
 
     <div class="split">
@@ -71,7 +79,12 @@
         @if (d.recentActivities.length) {
           <app-timeline-list [items]="d.recentActivities" [showLinks]="true" (changed)="refresh()" />
         } @else {
-          <app-empty class="compact" icon="activity" title="Nothing logged yet" text="Calls, meetings and notes from your team appear here." />
+          <app-empty
+            class="compact"
+            icon="activity"
+            title="Nothing logged yet"
+            text="Calls, meetings and notes from your team appear here."
+          />
         }
       </section>
       <section aria-labelledby="tasks-title">

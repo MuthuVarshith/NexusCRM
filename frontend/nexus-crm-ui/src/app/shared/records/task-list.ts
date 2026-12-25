@@ -20,14 +20,23 @@ import { TaskDialog } from './task-dialog';
     <ul>
       @for (task of tasks(); track task.id) {
         <li [class.done]="task.completedAt">
-          <button type="button" class="check" role="checkbox" [attr.aria-checked]="!!task.completedAt" [attr.aria-label]="'Complete ' + task.title" (click)="toggle(task)">
+          <button
+            type="button"
+            class="check"
+            role="checkbox"
+            [attr.aria-checked]="!!task.completedAt"
+            [attr.aria-label]="'Complete ' + task.title"
+            (click)="toggle(task)"
+          >
             <app-icon name="check" [size]="14" />
           </button>
           <div class="what">
             <button type="button" class="title" (click)="edit(task)">{{ task.title }}</button>
             <p>
               @if (task.dueAt) {
-                <span [class.late]="task.isOverdue">{{ task.isOverdue ? 'Was due' : 'Due' }} {{ task.dueAt | date: 'EEE d MMM, HH:mm' }}</span>
+                <span [class.late]="task.isOverdue"
+                  >{{ task.isOverdue ? 'Was due' : 'Due' }} {{ task.dueAt | date: 'EEE d MMM, HH:mm' }}</span
+                >
               }
               @for (link of task.links; track link.id) {
                 <a [routerLink]="path(link)">{{ link.name }}</a>
@@ -155,7 +164,14 @@ export class TaskList {
   }
 
   protected async remove(task: Task): Promise<void> {
-    if (await this.confirm.ask({ title: 'Delete this task?', text: `“${task.title}” is removed for everyone.`, action: 'Delete task', danger: true })) {
+    if (
+      await this.confirm.ask({
+        title: 'Delete this task?',
+        text: `“${task.title}” is removed for everyone.`,
+        action: 'Delete task',
+        danger: true,
+      })
+    ) {
       await this.attempt(() => firstValueFrom(this.api.remove(task.id)));
     }
   }

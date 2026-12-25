@@ -15,7 +15,11 @@ import { Logo } from '../../core/layout/logo';
         @for (row of rows; track $index) {
           <div [style.margin-left.%]="row.offset">
             @for (width of row.widths; track $index; let last = $last) {
-              <span [class.won]="last" [style.width.px]="width" [style.--fill]="last ? 'var(--signal)' : 'var(--stage-' + ($index + 1) + ')'"></span>
+              <span
+                [class.won]="last"
+                [style.width.px]="width"
+                [style.--fill]="last ? 'var(--signal)' : 'var(--stage-' + ($index + 1) + ')'"
+              ></span>
             }
           </div>
         }

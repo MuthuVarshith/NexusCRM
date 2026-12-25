@@ -1,0 +1,7 @@
+dist
+.angular
+coverage
+playwright-report
+test-results
+package-lock.json
+src/app/core/api/schema.ts

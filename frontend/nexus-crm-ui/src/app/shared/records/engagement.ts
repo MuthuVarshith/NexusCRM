@@ -38,7 +38,12 @@ import { load } from '../ui/load';
               <button type="button" class="btn small" (click)="shown.set(shown() + 25)">Show older</button>
             }
           } @else {
-            <app-empty class="compact" icon="activity" title="Nothing logged yet" text="Notes, calls, meetings and emails collect here, so the next conversation starts informed." />
+            <app-empty
+              class="compact"
+              icon="activity"
+              title="Nothing logged yet"
+              text="Notes, calls, meetings and emails collect here, so the next conversation starts informed."
+            />
           }
         </app-resource>
       </mat-tab>
@@ -108,7 +113,9 @@ export class Engagement {
     params: () => ({ id: this.record().id, version: this.version() }),
     stream: ({ params }) => this.history()(params.id),
   });
-  protected readonly openTasks = computed(() => (this.tasks.hasValue() ? this.tasks.value().items.filter((t) => !t.completedAt).length : 0));
+  protected readonly openTasks = computed(() =>
+    this.tasks.hasValue() ? this.tasks.value().items.filter((t) => !t.completedAt).length : 0,
+  );
 
   protected async addNote(box: HTMLTextAreaElement): Promise<void> {
     if (!box.value.trim()) return box.focus();

@@ -1,6 +1,12 @@
 <app-page-header title="Sales pipeline" [subtitle]="summary()">
   @if (pipelines().length > 1) {
-    <app-filter label="Pipeline" [any]="defaultName()" [options]="otherPipelines()" [value]="chosen()" (picked)="chosen.set($event || null)" />
+    <app-filter
+      label="Pipeline"
+      [any]="defaultName()"
+      [options]="otherPipelines()"
+      [value]="chosen()"
+      (picked)="chosen.set($event || null)"
+    />
   }
   <app-member-filter *appCan="'ViewAllDeals'" label="All owners" [value]="owner()" (picked)="owner.set($event || null)" />
   <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="create()"><app-icon name="plus" [size]="16" /> New deal</button>
@@ -40,7 +46,9 @@
             </li>
           }
           @if (column.dealCount > column.deals.length) {
-            <li class="more"><a routerLink="/deals" [queryParams]="{ stageId: column.stage.id }">See all {{ column.dealCount }} deals</a></li>
+            <li class="more">
+              <a routerLink="/deals" [queryParams]="{ stageId: column.stage.id }">See all {{ column.dealCount }} deals</a>
+            </li>
           }
         </ul>
       </section>

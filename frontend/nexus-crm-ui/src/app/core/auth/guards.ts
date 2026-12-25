@@ -13,12 +13,10 @@ export const memberGuard: CanActivateFn = (_route, state) => {
   return session.organization() ? true : router.createUrlTree(['/onboarding']);
 };
 
-export const signedInGuard: CanActivateFn = () =>
-  inject(SessionStore).user() ? true : inject(Router).createUrlTree(['/login']);
+export const signedInGuard: CanActivateFn = () => (inject(SessionStore).user() ? true : inject(Router).createUrlTree(['/login']));
 
 /** Keeps signed-in users away from the sign-in and registration screens. */
-export const guestGuard: CanActivateFn = () =>
-  inject(SessionStore).user() ? inject(Router).createUrlTree(['/']) : true;
+export const guestGuard: CanActivateFn = () => (inject(SessionStore).user() ? inject(Router).createUrlTree(['/']) : true);
 
 export const permissionGuard =
   (...any: Permission[]): CanActivateFn =>

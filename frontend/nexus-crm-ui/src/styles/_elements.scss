@@ -14,7 +14,10 @@ body {
   min-height: 100%;
   background: var(--canvas);
   color: var(--ink);
-  font: 400 0.9375rem/1.5 'Instrument Sans Variable', system-ui, sans-serif;
+  font:
+    400 0.9375rem/1.5 'Instrument Sans Variable',
+    system-ui,
+    sans-serif;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }

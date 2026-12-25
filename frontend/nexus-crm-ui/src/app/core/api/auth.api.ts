@@ -24,8 +24,7 @@ export class AuthApi {
     this.http.put<void>(`${this.url}/password`, { currentPassword, newPassword });
   sessions = () => this.http.get<m.Session[]>(`${this.url}/sessions`);
   revokeSession = (id: string) => this.http.delete<void>(`${this.url}/sessions/${id}`);
-  switchOrganization = (organizationId: string) =>
-    this.http.post<void>(`${this.url}/switch-organization`, { organizationId });
+  switchOrganization = (organizationId: string) => this.http.post<void>(`${this.url}/switch-organization`, { organizationId });
   createOrganization = (body: m.CreateOrganization) => this.http.post<{ id: string }>(`${API}/organizations`, body);
   invitation = (token: string) => this.http.get<m.InvitationPreview>(`${this.url}/invitations/${encodeURIComponent(token)}`);
   acceptInvitation = (body: { token: string; firstName: string | null; lastName: string | null; password: string | null }) =>

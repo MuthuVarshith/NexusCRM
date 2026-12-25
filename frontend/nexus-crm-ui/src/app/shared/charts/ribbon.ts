@@ -17,13 +17,22 @@ export interface RibbonPart {
   template: `
     <div class="band" aria-hidden="true">
       @for (part of shown(); track part.label) {
-        <span [class]="part.tone" [class.dim]="active() !== null && active() !== part.label" [style.flex-grow]="part.value"
-          (mouseenter)="active.set(part.label)" (mouseleave)="active.set(null)"></span>
+        <span
+          [class]="part.tone"
+          [class.dim]="active() !== null && active() !== part.label"
+          [style.flex-grow]="part.value"
+          (mouseenter)="active.set(part.label)"
+          (mouseleave)="active.set(null)"
+        ></span>
       }
     </div>
     <dl>
       @for (part of tinted(); track part.label) {
-        <div [class.dim]="active() !== null && active() !== part.label" (mouseenter)="active.set(part.label)" (mouseleave)="active.set(null)">
+        <div
+          [class.dim]="active() !== null && active() !== part.label"
+          (mouseenter)="active.set(part.label)"
+          (mouseleave)="active.set(null)"
+        >
           <dt><i [class]="part.tone"></i>{{ part.label }}</dt>
           <dd>
             <strong>{{ part.value | money: currency() : 'compact' }}</strong>

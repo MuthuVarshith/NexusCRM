@@ -5,7 +5,9 @@ import { SessionStore } from './session.store';
 
 describe('SessionStore', () => {
   const api = {
-    session: vi.fn(() => of({ user: { firstName: 'Maya', lastName: 'Okafor', currency: 'EUR', permissions: ['CreateLead'], organization: { id: '1' } } })),
+    session: vi.fn(() =>
+      of({ user: { firstName: 'Maya', lastName: 'Okafor', currency: 'EUR', permissions: ['CreateLead'], organization: { id: '1' } } }),
+    ),
     logout: vi.fn(() => of(undefined)),
     switchOrganization: vi.fn(() => of(undefined)),
   };

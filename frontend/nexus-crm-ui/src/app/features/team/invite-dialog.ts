@@ -14,7 +14,14 @@ import { assignableRoles } from './roles';
 @Component({
   imports: [FormDialog, SelectField, TextField],
   template: `
-    <app-form-dialog title="Invite a colleague" action="Send invitation" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="send()">
+    <app-form-dialog
+      title="Invite a colleague"
+      action="Send invitation"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="send()"
+    >
       <p>They get an email with a link that works for seven days.</p>
       <app-text-field label="Email" type="email" [control]="form.controls.email" />
       <app-select-field label="Role" [options]="roles" [control]="form.controls.role" />

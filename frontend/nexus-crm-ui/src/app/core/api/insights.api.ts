@@ -8,8 +8,7 @@ export class InsightsApi {
   private readonly http = inject(HttpClient);
 
   dashboard = (query: Query) => this.http.get<m.Dashboard>(`${API}/dashboard`, { params: toParams(query) });
-  report = (kind: m.ReportKind, query: Query) =>
-    this.http.get<m.Report>(`${API}/reports/${kind}`, { params: toParams(query) });
+  report = (kind: m.ReportKind, query: Query) => this.http.get<m.Report>(`${API}/reports/${kind}`, { params: toParams(query) });
   auditLogs = (query: Query) => this.http.get<m.Paged<m.AuditEntry>>(`${API}/audit-logs`, { params: toParams(query) });
 }
 

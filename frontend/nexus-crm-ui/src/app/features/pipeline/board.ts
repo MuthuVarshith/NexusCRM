@@ -25,7 +25,19 @@ import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [
-    CdkDrag, CdkDropList, CdkDropListGroup, MatMenuModule, RouterLink, Can, DealCard, Filter, Icon, MemberFilter, MoneyPipe, PageHeader, ResourceView,
+    CdkDrag,
+    CdkDropList,
+    CdkDropListGroup,
+    MatMenuModule,
+    RouterLink,
+    Can,
+    DealCard,
+    Filter,
+    Icon,
+    MemberFilter,
+    MoneyPipe,
+    PageHeader,
+    ResourceView,
   ],
   templateUrl: './board.html',
   styleUrl: './board.scss',
@@ -45,7 +57,9 @@ export class PipelineBoard {
   private readonly fallback = computed(() => this.pipelines().find((p) => p.isDefault) ?? this.pipelines()[0]);
   protected readonly defaultName = computed(() => this.fallback()?.name ?? null);
   protected readonly otherPipelines = computed(() =>
-    this.pipelines().filter((p) => p !== this.fallback()).map((p) => ({ value: p.id, label: p.name })),
+    this.pipelines()
+      .filter((p) => p !== this.fallback())
+      .map((p) => ({ value: p.id, label: p.name })),
   );
 
   protected readonly board = load({

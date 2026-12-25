@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { global-json-file: backend/global.json }
+      - run: dotnet restore
+      - name: Check for packages with known vulnerabilities
+        run: |
+          dotnet list package --vulnerable --include-transitive | tee vulnerable.txt
+          ! grep -q "has the following vulnerable packages" vulnerable.txt
+      - run: dotnet format --verify-no-changes --no-restore
+      - run: dotnet build --no-restore -c Release
+      # Integration tests start their own PostgreSQL in Docker.
+      - name: Test
+        run: >
+          dotnet test --no-build -c Release --
+          --coverage --coverage-output-format cobertura --report-xunit-trx
+      - name: Check that migrations match the model
+        run: |
+          dotnet tool install --global dotnet-ef --version 11.0.1
+          dotnet ef migrations has-pending-model-changes --no-build --configuration Release --project NexusCRM.Infrastructure --startup-project NexusCRM.API
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backend-test-results
+          path: backend/**/TestResults/
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: frontend/nexus-crm-ui }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/nexus-crm-ui/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx prettier --check .
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+
+  end-to-end:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/nexus-crm-ui/package-lock.json
+      - name: Start the whole application with throwaway passwords
+        run: |
+          sed "s/change-me-/$(openssl rand -hex 12)-/" .env.example > .env
+          docker compose --profile app up -d --build --wait --wait-timeout 180
+      - name: Run Playwright
+        working-directory: frontend/nexus-crm-ui
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Show logs after a failure
+        if: failure()
+        run: docker compose --profile app logs --tail 200 migrate api web
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/nexus-crm-ui/playwright-report/

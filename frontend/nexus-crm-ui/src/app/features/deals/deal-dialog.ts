@@ -24,8 +24,14 @@ interface DealDialogData {
 @Component({
   imports: [FormDialog, MemberField, RecordField, SelectField, TextField],
   template: `
-    <app-form-dialog [title]="data.deal ? 'Edit deal' : 'New deal'" [action]="data.deal ? 'Save changes' : 'Create deal'"
-      [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+    <app-form-dialog
+      [title]="data.deal ? 'Edit deal' : 'New deal'"
+      [action]="data.deal ? 'Save changes' : 'Create deal'"
+      [form]="form"
+      [saving]="saver.saving()"
+      [error]="saver.error()"
+      (submitted)="save()"
+    >
       <div class="form-grid">
         <app-text-field class="full" label="Name" [control]="form.controls.name" />
         @if (session.can('ViewCustomers')) {
@@ -35,14 +41,25 @@ interface DealDialogData {
         <app-text-field label="Value" type="number" step="0.01" [control]="form.controls.value" />
         <app-select-field label="Currency" [options]="currencies" [control]="form.controls.currency" />
         @if (isForeign()) {
-          <app-text-field class="full" type="number" step="any" [label]="session.currency() + ' for one ' + form.controls.currency.value"
-            hint="The rate you agreed on. Reports use it to add this deal up." [control]="form.controls.exchangeRate" />
+          <app-text-field
+            class="full"
+            type="number"
+            step="any"
+            [label]="session.currency() + ' for one ' + form.controls.currency.value"
+            hint="The rate you agreed on. Reports use it to add this deal up."
+            [control]="form.controls.exchangeRate"
+          />
         }
         <app-text-field label="Expected close date" type="date" [control]="form.controls.expectedCloseDate" />
         @if (data.deal) {
           <app-text-field label="Probability in %" type="number" [control]="form.controls.probability" />
         } @else {
-          <app-select-field label="Stage" [options]="stages()" [empty]="data.stageId ? null : 'First stage'" [control]="form.controls.stageId" />
+          <app-select-field
+            label="Stage"
+            [options]="stages()"
+            [empty]="data.stageId ? null : 'First stage'"
+            [control]="form.controls.stageId"
+          />
         }
         @if (!data.deal && session.can('AssignDeal')) {
           <app-member-field class="full" [control]="form.controls.ownerId" />

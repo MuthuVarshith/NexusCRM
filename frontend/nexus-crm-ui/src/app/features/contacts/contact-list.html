@@ -1,6 +1,8 @@
 <app-page-header title="Contacts" [subtitle]="countText()">
   <a class="btn" *appCan="'ExportCustomerData'" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export</a>
-  <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()"><app-icon name="plus" [size]="16" /> New contact</button>
+  <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()">
+    <app-icon name="plus" [size]="16" /> New contact
+  </button>
 </app-page-header>
 
 <div class="filters">

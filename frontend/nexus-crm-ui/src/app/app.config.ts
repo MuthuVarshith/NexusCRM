@@ -17,7 +17,11 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     { provide: TitleStrategy, useExisting: PageTitle },
     // Guards need to know who is signed in. When the API is down, the sign-in screen says so.
-    provideAppInitializer(() => inject(SessionStore).refresh().catch(() => undefined)),
+    provideAppInitializer(() =>
+      inject(SessionStore)
+        .refresh()
+        .catch(() => undefined),
+    ),
     provideLucideIcons(...ICONS),
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline', subscriptSizing: 'dynamic' } },
   ],

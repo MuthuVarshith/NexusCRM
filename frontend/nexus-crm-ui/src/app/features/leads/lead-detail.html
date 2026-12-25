@@ -11,16 +11,37 @@
       } @else {
         <a class="btn" *appCan="'UpdateLead'" routerLink="edit"><app-icon name="pencil" [size]="15" /> Edit</a>
         @if (canConvert()) {
-          <button type="button" class="btn primary" [disabled]="l.status !== 'Qualified'" [title]="l.status === 'Qualified' ? '' : 'Qualify the lead first'" (click)="convert(l)">Convert lead</button>
+          <button
+            type="button"
+            class="btn primary"
+            [disabled]="l.status !== 'Qualified'"
+            [title]="l.status === 'Qualified' ? '' : 'Qualify the lead first'"
+            (click)="convert(l)"
+          >
+            Convert lead
+          </button>
         }
       }
-      <button type="button" class="btn quiet icon" *appCan="'DeleteLead'" aria-label="Archive lead" title="Archive lead" (click)="archive(l)">
+      <button
+        type="button"
+        class="btn quiet icon"
+        *appCan="'DeleteLead'"
+        aria-label="Archive lead"
+        title="Archive lead"
+        (click)="archive(l)"
+      >
         <app-icon name="archive" [size]="17" />
       </button>
     </app-page-header>
 
     <div class="path">
-      <app-stage-path [steps]="steps()" [current]="l.status" [lost]="l.status === 'Unqualified'" [disabled]="l.status === 'Converted' || !session.can('UpdateLead')" (picked)="pick(l, $event)" />
+      <app-stage-path
+        [steps]="steps()"
+        [current]="l.status"
+        [lost]="l.status === 'Unqualified'"
+        [disabled]="l.status === 'Converted' || !session.can('UpdateLead')"
+        (picked)="pick(l, $event)"
+      />
     </div>
 
     <div class="detail">
@@ -38,29 +59,60 @@
           </div>
           <div>
             <dt>Score</dt>
-            <dd class="score"><span><i [style.width.%]="l.score"></i></span>{{ l.score }}</dd>
+            <dd class="score">
+              <span><i [style.width.%]="l.score"></i></span>{{ l.score }}
+            </dd>
           </div>
           @if (l.email) {
-            <div><dt>Email</dt><dd><a [href]="'mailto:' + l.email">{{ l.email }}</a></dd></div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a [href]="'mailto:' + l.email">{{ l.email }}</a>
+              </dd>
+            </div>
           }
           @if (l.phone) {
-            <div><dt>Phone</dt><dd><a [href]="'tel:' + l.phone">{{ l.phone }}</a></dd></div>
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a [href]="'tel:' + l.phone">{{ l.phone }}</a>
+              </dd>
+            </div>
           }
-          <div><dt>Source</dt><dd>{{ l.source | humanize }}</dd></div>
+          <div>
+            <dt>Source</dt>
+            <dd>{{ l.source | humanize }}</dd>
+          </div>
           @if (l.industry) {
-            <div><dt>Industry</dt><dd>{{ l.industry }}</dd></div>
+            <div>
+              <dt>Industry</dt>
+              <dd>{{ l.industry }}</dd>
+            </div>
           }
           @if (l.location) {
-            <div><dt>Location</dt><dd>{{ l.location }}</dd></div>
+            <div>
+              <dt>Location</dt>
+              <dd>{{ l.location }}</dd>
+            </div>
           }
           @if (l.description) {
-            <div><dt>Looking for</dt><dd>{{ l.description }}</dd></div>
+            <div>
+              <dt>Looking for</dt>
+              <dd>{{ l.description }}</dd>
+            </div>
           }
-          <div><dt>Created</dt><dd>{{ l.createdAt | date: 'mediumDate' }}</dd></div>
+          <div>
+            <dt>Created</dt>
+            <dd>{{ l.createdAt | date: 'mediumDate' }}</dd>
+          </div>
         </dl>
       </aside>
       <div class="main">
-        <app-engagement [record]="{ type: 'Lead', id: l.id, name: l.firstName + ' ' + l.lastName }" [history]="history" [version]="l.version" />
+        <app-engagement
+          [record]="{ type: 'Lead', id: l.id, name: l.firstName + ' ' + l.lastName }"
+          [history]="history"
+          [version]="l.version"
+        />
       </div>
     </div>
   }

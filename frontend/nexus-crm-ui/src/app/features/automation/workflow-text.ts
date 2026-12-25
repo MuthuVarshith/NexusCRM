@@ -23,12 +23,18 @@ export const takesValue = (operator: ConditionOperator) => operator !== 'IsEmpty
 export function describeConditions(workflow: Pick<SaveWorkflow, 'conditions'>): string | null {
   if (!workflow.conditions.length) return null;
   return workflow.conditions
-    .map((c) => `${humanize(c.field).toLowerCase()} ${OPERATOR_LABELS[c.operator]}${takesValue(c.operator) ? ` ${/^[A-Z][a-z]+[A-Z]/.test(c.value ?? '') ? humanize(c.value) : c.value}` : ''}`)
+    .map(
+      (c) =>
+        `${humanize(c.field).toLowerCase()} ${OPERATOR_LABELS[c.operator]}${takesValue(c.operator) ? ` ${/^[A-Z][a-z]+[A-Z]/.test(c.value ?? '') ? humanize(c.value) : c.value}` : ''}`,
+    )
     .join(' and ');
 }
 
 export function describeAction(action: WorkflowAction, members: MemberOption[]): string {
-  const who = action.recipient === 'SpecificUser' ? (members.find((m) => m.id === action.userId)?.name ?? 'a former member') : RECIPIENTS[action.recipient];
+  const who =
+    action.recipient === 'SpecificUser'
+      ? (members.find((m) => m.id === action.userId)?.name ?? 'a former member')
+      : RECIPIENTS[action.recipient];
   switch (action.type) {
     case 'AssignOwner':
       return `Assign it to ${who}`;

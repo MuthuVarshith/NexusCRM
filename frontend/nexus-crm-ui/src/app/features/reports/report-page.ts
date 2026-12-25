@@ -127,10 +127,12 @@ export class ReportPage {
   protected readonly team = signal<string | null>(null);
   protected readonly teams = toSignal(
     this.session.can('ManageTeams', 'ManageUsers')
-      ? inject(OrganizationApi).teams().pipe(
-          map((teams) => teams.map((team) => ({ value: team.id, label: team.name }))),
-          catchError(() => of([] as Option[])),
-        )
+      ? inject(OrganizationApi)
+          .teams()
+          .pipe(
+            map((teams) => teams.map((team) => ({ value: team.id, label: team.name }))),
+            catchError(() => of([] as Option[])),
+          )
       : of([] as Option[]),
     { initialValue: [] as Option[] },
   );

@@ -23,8 +23,18 @@ import { load } from '../../shared/ui/load';
         <app-text-field label="Name" [control]="form.controls.name" />
         <app-text-field label="Industry" [control]="form.controls.industry" />
         <app-text-field label="Website" type="url" [control]="form.controls.website" />
-        <app-select-field label="Reporting currency" [options]="currencies" [control]="form.controls.currency" hint="It cannot change once deals exist." />
-        <app-select-field label="Time zone" [options]="zones" [control]="form.controls.timeZone" hint="Decides when a day starts in reports and for due dates." />
+        <app-select-field
+          label="Reporting currency"
+          [options]="currencies"
+          [control]="form.controls.currency"
+          hint="It cannot change once deals exist."
+        />
+        <app-select-field
+          label="Time zone"
+          [options]="zones"
+          [control]="form.controls.timeZone"
+          hint="Decides when a day starts in reports and for due dates."
+        />
         <button type="submit" class="btn primary" [disabled]="saver.saving()">Save changes</button>
       </form>
     </app-resource>
@@ -65,7 +75,9 @@ export class OrganizationForm {
   protected async save(): Promise<void> {
     const value = this.form.getRawValue();
     const version = this.organization.value()?.version ?? 0;
-    const saved = await this.saver.run(this.api.update({ ...value, industry: orNull(value.industry), website: orNull(value.website), version }));
+    const saved = await this.saver.run(
+      this.api.update({ ...value, industry: orNull(value.industry), website: orNull(value.website), version }),
+    );
     if (!saved) return;
     this.organization.set(saved.value);
     await this.session.refresh();

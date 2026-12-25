@@ -13,17 +13,29 @@
               <p class="muted">{{ workflow.description }}</p>
             }
           </div>
-          <mat-slide-toggle [checked]="workflow.isActive" [aria-label]="workflow.name + ' is active'" (change)="setActive(workflow, $event.checked)" />
-          <button type="button" class="btn quiet small icon" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + workflow.name"><app-icon name="ellipsis" [size]="16" /></button>
+          <mat-slide-toggle
+            [checked]="workflow.isActive"
+            [aria-label]="workflow.name + ' is active'"
+            (change)="setActive(workflow, $event.checked)"
+          />
+          <button type="button" class="btn quiet small icon" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + workflow.name">
+            <app-icon name="ellipsis" [size]="16" />
+          </button>
           <mat-menu #menu="matMenu">
             <button mat-menu-item (click)="edit(workflow)">Edit</button>
             <button mat-menu-item (click)="remove(workflow)">Delete</button>
           </mat-menu>
         </div>
         <dl>
-          <div><dt>When</dt><dd>{{ events[workflow.trigger] }}</dd></div>
+          <div>
+            <dt>When</dt>
+            <dd>{{ events[workflow.trigger] }}</dd>
+          </div>
           @if (conditions(workflow); as text) {
-            <div><dt>If</dt><dd>{{ text }}</dd></div>
+            <div>
+              <dt>If</dt>
+              <dd>{{ text }}</dd>
+            </div>
           }
           <div>
             <dt>Then</dt>

@@ -16,7 +16,13 @@ import { FormMessage } from './form-message';
       <p class="lead">For {{ email() }}. You will be signed out on all devices.</p>
       <app-form-message [text]="saver.error()" />
       <form [formGroup]="form" (ngSubmit)="submit()">
-        <app-text-field label="New password" type="password" autocomplete="new-password" hint="At least 10 characters" [control]="form.controls.newPassword" />
+        <app-text-field
+          label="New password"
+          type="password"
+          autocomplete="new-password"
+          hint="At least 10 characters"
+          [control]="form.controls.newPassword"
+        />
         <button type="submit" class="btn primary wide" [disabled]="saver.saving()">Save password</button>
       </form>
     } @else {

@@ -4,7 +4,13 @@ import { moveCard } from './move-card';
 const card = (id: string, baseValue: number) => ({ id, baseValue }) as BoardCard;
 const column = (id: string, probability: number, deals: BoardCard[]) => {
   const totalValue = deals.reduce((sum, deal) => sum + deal.baseValue, 0);
-  return { stage: { id, probability }, deals, dealCount: deals.length, totalValue, weightedValue: (totalValue * probability) / 100 } as BoardColumn;
+  return {
+    stage: { id, probability },
+    deals,
+    dealCount: deals.length,
+    totalValue,
+    weightedValue: (totalValue * probability) / 100,
+  } as BoardColumn;
 };
 const ids = (result: BoardColumn) => result.deals.map((deal) => deal.id);
 

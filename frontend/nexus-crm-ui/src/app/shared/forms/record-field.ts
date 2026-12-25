@@ -18,7 +18,11 @@ import type { Person, RecordType } from '../../core/api/models';
     <mat-form-field>
       <mat-label>{{ label() }}</mat-label>
       <input matInput [formControl]="text" [matAutocomplete]="list" (blur)="settle()" placeholder="Type to search" />
-      <mat-autocomplete #list="matAutocomplete" [displayWith]="nameOf" (optionSelected)="control().setValue($event.option.value); control().markAsDirty()">
+      <mat-autocomplete
+        #list="matAutocomplete"
+        [displayWith]="nameOf"
+        (optionSelected)="control().setValue($event.option.value); control().markAsDirty()"
+      >
         @for (record of found(); track record.id) {
           <mat-option [value]="record">{{ record.name }}</mat-option>
         } @empty {

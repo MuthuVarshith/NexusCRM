@@ -15,7 +15,9 @@ import { ResourceView } from '../../shared/ui/resource-view';
   imports: [Can, EmptyState, Filter, Icon, MemberFilter, PageHeader, Pager, ResourceView, SearchBox, TimelineList],
   template: `
     <app-page-header title="Activities" subtitle="Calls, meetings, emails and notes across all records you can see.">
-      <button type="button" class="btn primary" *appCan="'LogActivities'" (click)="log()"><app-icon name="plus" [size]="16" /> Log activity</button>
+      <button type="button" class="btn primary" *appCan="'LogActivities'" (click)="log()">
+        <app-icon name="plus" [size]="16" /> Log activity
+      </button>
     </app-page-header>
     <div class="filters">
       <app-search-box label="Search activities" [value]="list.text('search')" (searched)="list.patch({ search: $event })" />
@@ -32,8 +34,11 @@ import { ResourceView } from '../../shared/ui/resource-view';
           <app-timeline-list [items]="day.items" [showLinks]="true" (changed)="list.reload()" />
         </section>
       } @empty {
-        <app-empty icon="activity" [title]="list.isFiltered() ? 'No activities match' : 'Nothing logged yet'"
-          text="Log a call or meeting, or write a note on a lead, contact, company or deal." />
+        <app-empty
+          icon="activity"
+          [title]="list.isFiltered() ? 'No activities match' : 'Nothing logged yet'"
+          text="Log a call or meeting, or write a note on a lead, contact, company or deal."
+        />
       }
     </app-resource>
     @if (list.page(); as page) {
@@ -55,7 +60,10 @@ export class ActivityPage {
   protected readonly list = injectQueryList((query) => this.api.list(query));
   protected readonly days = computed(() => {
     const format = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-    return [...Map.groupBy(this.list.items(), (item) => format.format(new Date(item.occurredAt)))].map(([name, items]) => ({ name, items }));
+    return [...Map.groupBy(this.list.items(), (item) => format.format(new Date(item.occurredAt)))].map(([name, items]) => ({
+      name,
+      items,
+    }));
   });
 
   protected async log(): Promise<void> {
