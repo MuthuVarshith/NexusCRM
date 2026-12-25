@@ -1,6 +1,5 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -20,6 +19,7 @@ import { ResourceView } from '../../shared/ui/resource-view';
 import { ContactDialog } from '../contacts/contact-dialog';
 import { DealDialog } from '../deals/deal-dialog';
 import { CompanyDialog } from './company-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [DecimalPipe, RouterLink, Avatar, Can, Engagement, Icon, MoneyPipe, PageHeader, PersonLabel, RelatedDeals, ResourceView],
@@ -53,8 +53,8 @@ export class CompanyDetail {
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   protected readonly history = this.api.history;
-  protected readonly company = rxResource({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
-  protected readonly contacts = rxResource({
+  protected readonly company = load({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
+  protected readonly contacts = load({
     params: () => ({ companyId: this.id(), pageSize: 20, sort: 'name' }),
     stream: ({ params }) => this.contactApi.list(params),
   });

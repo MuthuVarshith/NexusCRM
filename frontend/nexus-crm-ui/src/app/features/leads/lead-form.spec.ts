@@ -74,7 +74,8 @@ describe('LeadForm', () => {
     api.update.mockReturnValue(of({ id: '5' }));
     const page = await render('5');
     expect(page.field('First name').value).toBe('Ada');
+    page.fill('Score', '35');
     await page.click('Save');
-    expect(api.update).toHaveBeenCalledWith('5', expect.objectContaining({ version: 77, score: 20, source: 'Referral' }));
+    expect(api.update).toHaveBeenCalledWith('5', expect.objectContaining({ version: 77, score: 35, source: 'Referral' }));
   });
 });

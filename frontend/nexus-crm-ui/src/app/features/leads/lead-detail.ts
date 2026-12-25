@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -19,6 +18,7 @@ import { MemberFilter } from '../../shared/ui/filters';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { ConvertDialog } from './convert-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [DatePipe, RouterLink, Can, Engagement, HumanizePipe, Icon, MemberFilter, PageHeader, PersonLabel, ResourceView, StagePath],
@@ -55,7 +55,7 @@ export class LeadDetail {
   private readonly toast = inject(ToastService);
   protected readonly session = inject(SessionStore);
   protected readonly history = this.api.history;
-  protected readonly lead = rxResource({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
+  protected readonly lead = load({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
   protected readonly headline = computed(() => {
     const lead = this.lead.value();
     return [lead?.jobTitle, lead?.companyName].filter(Boolean).join(', ') || null;

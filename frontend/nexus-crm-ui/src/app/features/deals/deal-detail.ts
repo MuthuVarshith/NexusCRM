@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -21,6 +21,7 @@ import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { DealDialog } from './deal-dialog';
 import { LostDialog } from './lost-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [DatePipe, RouterLink, AgoPipe, Can, Engagement, Icon, MemberFilter, MoneyPipe, PageHeader, PersonLabel, ResourceView, StagePath],
@@ -68,8 +69,8 @@ export class DealDetail {
   private readonly pipelines = toSignal(inject(DirectoryService).pipelines(), { initialValue: [] });
   protected readonly session = inject(SessionStore);
   protected readonly history = this.api.history;
-  protected readonly deal = rxResource({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
-  protected readonly stages = rxResource({
+  protected readonly deal = load({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
+  protected readonly stages = load({
     params: () => (this.deal.hasValue() ? { id: this.id(), since: this.deal.value().stageChangedAt } : undefined),
     stream: ({ params }) => this.api.stages(params.id),
   });

@@ -1,5 +1,4 @@
 import { Component, effect, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OrganizationApi } from '../../core/api/organization.api';
 import { SessionStore } from '../../core/auth/session.store';
@@ -10,6 +9,7 @@ import { SelectField, TextField } from '../../shared/forms/fields';
 import { createSaver } from '../../shared/forms/save';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
+import { load } from '../../shared/ui/load';
 
 @Component({
   selector: 'app-organization-form',
@@ -44,7 +44,7 @@ export class OrganizationForm {
   private readonly toast = inject(ToastService);
   protected readonly currencies = CURRENCIES;
   protected readonly zones = timeZones(this.session.user()?.timeZone ?? undefined);
-  protected readonly organization = rxResource({ stream: () => this.api.current() });
+  protected readonly organization = load({ stream: () => this.api.current() });
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.maxLength(200)]],
     industry: ['', Validators.maxLength(100)],

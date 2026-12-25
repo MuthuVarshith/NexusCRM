@@ -12,7 +12,7 @@ import { ToastService } from '../services/toast.service';
   imports: [MatMenuModule, RouterLink, Avatar, Icon, HumanizePipe],
   template: `
     @if (session.organization(); as current) {
-      <button type="button" class="trigger" [matMenuTriggerFor]="menu" [attr.aria-label]="'Organization: ' + current.name + '. Switch organization'">
+      <button type="button" class="trigger" [matMenuTriggerFor]="menu">
         <app-avatar [name]="current.name" [size]="30" />
         @if (!collapsed()) {
           <span class="text"
@@ -21,6 +21,7 @@ import { ToastService } from '../services/toast.service';
           >
           <app-icon name="chevrons-up-down" [size]="16" />
         }
+        <span class="visually-hidden">{{ collapsed() ? current.name : '' }}, switch organization</span>
       </button>
       <mat-menu #menu="matMenu">
         @for (organization of session.user()!.organizations; track organization.id) {

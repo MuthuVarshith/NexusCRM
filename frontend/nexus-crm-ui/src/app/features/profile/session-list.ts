@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { AuthApi } from '../../core/api/auth.api';
 import type { Session } from '../../core/api/models';
@@ -7,6 +6,7 @@ import { ToastService } from '../../core/services/toast.service';
 import { AgoPipe } from '../../shared/pipes/format.pipes';
 import { Badge } from '../../shared/ui/bits';
 import { ResourceView } from '../../shared/ui/resource-view';
+import { load } from '../../shared/ui/load';
 
 /** "Chrome on Windows" from a user agent, which is as much as people can use to recognize a device. */
 export function deviceName(userAgent: string | null): string {
@@ -53,7 +53,7 @@ export class SessionList {
   private readonly api = inject(AuthApi);
   private readonly toast = inject(ToastService);
   protected readonly name = deviceName;
-  protected readonly sessions = rxResource({ stream: () => this.api.sessions() });
+  protected readonly sessions = load({ stream: () => this.api.sessions() });
 
   protected async revoke(session: Session): Promise<void> {
     try {

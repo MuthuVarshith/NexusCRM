@@ -1,12 +1,12 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { InsightsApi } from '../../core/api/insights.api';
 import { humanize, HumanizePipe } from '../../shared/pipes/labels';
 import { EmptyState, PersonLabel } from '../../shared/ui/bits';
 import { enumOptions, Filter, MemberFilter } from '../../shared/ui/filters';
 import { Pager } from '../../shared/ui/pager';
 import { ResourceView } from '../../shared/ui/resource-view';
+import { load } from '../../shared/ui/load';
 
 const RECORDS = ['Lead', 'Contact', 'Company', 'Deal', 'CrmTask', 'Pipeline', 'Workflow', 'Tenant', 'TenantMembership', 'Team'];
 
@@ -68,7 +68,7 @@ export class AuditLog {
   protected readonly user = signal<string | null>(null);
   protected readonly page = signal(1);
   private readonly query = computed(() => ({ entityType: this.entity(), userId: this.user(), page: this.page() }));
-  protected readonly log = rxResource({ params: () => this.query(), stream: ({ params }) => this.api.auditLogs(params) });
+  protected readonly log = load({ params: () => this.query(), stream: ({ params }) => this.api.auditLogs(params) });
 
   protected summary = (changes: { field: string; to: string | null }[]) =>
     changes.map((change) => `${humanize(change.field.replace(/Id$/, ''))}: ${change.to ?? 'empty'}`).join(', ');

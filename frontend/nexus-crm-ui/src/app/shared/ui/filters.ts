@@ -116,10 +116,12 @@ export class Filter {
 @Component({
   selector: 'app-member-filter',
   imports: [Filter],
-  template: `<app-filter [label]="label()" [options]="options()" [value]="value()" (picked)="picked.emit($event)" />`,
+  template: `<app-filter [label]="label()" [any]="any()" [options]="options()" [value]="value()" (picked)="picked.emit($event)" />`,
 })
 export class MemberFilter {
   readonly label = input('Owner');
+  /** What an empty choice is called; the label when left out. */
+  readonly any = input<string | null>(null);
   readonly value = input<string | null>(null);
   readonly picked = output<string>();
   private readonly members = toSignal(inject(DirectoryService).members(), { initialValue: [] });

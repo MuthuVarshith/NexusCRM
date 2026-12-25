@@ -1,5 +1,4 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTabsModule } from '@angular/material/tabs';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -16,6 +15,7 @@ import { linkIds, linkQuery, RecordRef } from './links';
 import { TaskDialog } from './task-dialog';
 import { TaskList } from './task-list';
 import { TimelineList } from './timeline-list';
+import { load } from '../ui/load';
 
 /** Everything that happens around one record: conversation, tasks and change history. */
 @Component({
@@ -96,15 +96,15 @@ export class Engagement {
   protected readonly shown = signal(25);
   protected readonly saving = signal(false);
 
-  protected readonly timeline = rxResource({
+  protected readonly timeline = load({
     params: () => ({ ...linkQuery(this.record()), pageSize: this.shown() }),
     stream: ({ params }) => this.activities.list(params),
   });
-  protected readonly tasks = rxResource({
+  protected readonly tasks = load({
     params: () => ({ ...linkQuery(this.record()), pageSize: 50 }),
     stream: ({ params }) => this.taskApi.list(params),
   });
-  protected readonly changes = rxResource({
+  protected readonly changes = load({
     params: () => ({ id: this.record().id, version: this.version() }),
     stream: ({ params }) => this.history()(params.id),
   });

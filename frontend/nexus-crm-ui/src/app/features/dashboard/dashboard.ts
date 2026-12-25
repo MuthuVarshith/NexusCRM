@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InsightsApi } from '../../core/api/insights.api';
 import { SessionStore } from '../../core/auth/session.store';
@@ -12,6 +11,7 @@ import { TimelineList } from '../../shared/records/timeline-list';
 import { EmptyState, PageHeader } from '../../shared/ui/bits';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
+import { load } from '../../shared/ui/load';
 
 type Range = 'Today' | 'Week' | 'Month' | 'Quarter' | 'Custom';
 
@@ -53,7 +53,7 @@ export class DashboardPage {
   });
   private lastQuery: { range: Range; from: string | null; to: string | null } = { range: 'Month', from: null, to: null };
 
-  protected readonly data = rxResource({
+  protected readonly data = load({
     params: () => (this.lastQuery = this.query() ?? this.lastQuery),
     stream: ({ params }) => {
       const refresh = this.fresh || null;

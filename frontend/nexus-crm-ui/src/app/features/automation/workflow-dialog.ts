@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -17,6 +17,7 @@ import { enumOptions, Option } from '../../shared/ui/filters';
 import { Icon } from '../../shared/ui/icon';
 import { LEAD_SOURCES, LEAD_STATUSES } from '../leads/lead-choices';
 import { OPERATOR_LABELS, takesValue } from './workflow-text';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [ReactiveFormsModule, FormDialog, Icon, MemberField, SelectField, TextField],
@@ -80,7 +81,7 @@ export class WorkflowDialog {
   protected readonly saver = createSaver(this.form);
 
   private readonly trigger = toSignal(this.form.controls.trigger.valueChanges, { initialValue: this.form.controls.trigger.value });
-  private readonly available = rxResource({ stream: () => this.api.triggers(), defaultValue: [] });
+  private readonly available = load({ stream: () => this.api.triggers(), defaultValue: [] });
   protected readonly fields = computed(() => {
     const triggers = this.available.hasValue() ? this.available.value() : [];
     return enumOptions(triggers.find((t) => t.trigger === this.trigger())?.fields ?? []);

@@ -1,5 +1,4 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { firstValueFrom } from 'rxjs';
 import type { Permission, TenantRole } from '../../core/api/models';
@@ -9,6 +8,7 @@ import { ToastService } from '../../core/services/toast.service';
 import { HumanizePipe } from '../../shared/pipes/labels';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { PERMISSION_GROUPS } from './roles';
+import { load } from '../../shared/ui/load';
 
 /** What each role may do. Changes apply to everybody with the role on their next click. */
 @Component({
@@ -91,7 +91,7 @@ export class RoleEditor {
     name: group.name,
     items: Object.entries(group.permissions).map(([name, label]) => ({ name: name as Permission, label })),
   }));
-  protected readonly roles = rxResource({ stream: () => this.api.roles() });
+  protected readonly roles = load({ stream: () => this.api.roles() });
   protected readonly selected = signal<TenantRole>('SalesRepresentative');
   protected readonly saving = signal(false);
   private readonly saved = computed(() => (this.roles.hasValue() ? this.roles.value().find((r) => r.role === this.selected()) : undefined));

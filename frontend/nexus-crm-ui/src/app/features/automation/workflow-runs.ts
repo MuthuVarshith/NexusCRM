@@ -1,5 +1,4 @@
 import { Component, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { WorkflowsApi } from '../../core/api/insights.api';
 import type { WorkflowExecution } from '../../core/api/models';
@@ -7,6 +6,7 @@ import { AgoPipe } from '../../shared/pipes/format.pipes';
 import { recordLink, Tone } from '../../shared/pipes/labels';
 import { Badge } from '../../shared/ui/bits';
 import { ResourceView } from '../../shared/ui/resource-view';
+import { load } from '../../shared/ui/load';
 
 const TONES: Record<WorkflowExecution['status'], Tone> = { Pending: 'signal', Succeeded: 'brand', Skipped: 'neutral', Failed: 'danger' };
 
@@ -61,7 +61,7 @@ export class WorkflowRuns {
   readonly workflowId = input.required<string>();
   private readonly api = inject(WorkflowsApi);
   protected readonly tones = TONES;
-  protected readonly runs = rxResource({
+  protected readonly runs = load({
     params: () => this.workflowId(),
     stream: ({ params }) => this.api.executions(params, { pageSize: 10 }),
   });

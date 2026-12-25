@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -17,6 +17,7 @@ import { ResourceView } from '../../shared/ui/resource-view';
 import { WorkflowDialog } from './workflow-dialog';
 import { WorkflowRuns } from './workflow-runs';
 import { describeAction, describeConditions } from './workflow-text';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [MatMenuModule, MatSlideToggleModule, AgoPipe, EmptyState, Icon, PageHeader, ResourceView, WorkflowRuns],
@@ -72,7 +73,7 @@ export class WorkflowList {
   protected readonly conditions = describeConditions;
   protected readonly describe = describeAction;
   protected readonly members = toSignal(inject(DirectoryService).members(), { initialValue: [] });
-  protected readonly workflows = rxResource({ stream: () => this.api.list() });
+  protected readonly workflows = load({ stream: () => this.api.list() });
   protected readonly open = signal<string | null>(null);
 
   protected toggleRuns(id: string): void {

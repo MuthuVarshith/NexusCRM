@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { PipelinesApi } from '../../core/api/deals.api';
@@ -11,6 +10,7 @@ import { ConfirmService } from '../../shared/ui/confirm';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { PipelineDialog } from './pipeline-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   selector: 'app-pipeline-settings',
@@ -79,7 +79,7 @@ export class PipelineSettings {
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   private readonly directory = inject(DirectoryService);
-  protected readonly pipelines = rxResource({ stream: () => this.api.list() });
+  protected readonly pipelines = load({ stream: () => this.api.list() });
 
   protected async edit(pipeline?: Pipeline): Promise<void> {
     if (!(await PipelineDialog.open(this.dialog, pipeline))) return;

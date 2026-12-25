@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTabsModule } from '@angular/material/tabs';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -20,6 +19,7 @@ import { InviteDialog } from './invite-dialog';
 import { RoleEditor } from './role-editor';
 import { assignableRoles } from './roles';
 import { TeamDialog } from './team-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [DatePipe, MatTabsModule, AgoPipe, Avatar, Badge, EmptyState, Filter, HumanizePipe, Icon, PageHeader, ResourceView, RoleEditor],
@@ -71,9 +71,9 @@ export class TeamPage {
   private readonly toast = inject(ToastService);
   private readonly directory = inject(DirectoryService);
   protected readonly session = inject(SessionStore);
-  protected readonly members = rxResource({ stream: () => this.api.members() });
-  protected readonly teams = rxResource({ stream: () => this.api.teams() });
-  protected readonly invitations = rxResource({
+  protected readonly members = load({ stream: () => this.api.members() });
+  protected readonly teams = load({ stream: () => this.api.teams() });
+  protected readonly invitations = load({
     params: () => (this.session.can('ManageUsers') ? {} : undefined),
     stream: () => this.api.invitations(),
   });

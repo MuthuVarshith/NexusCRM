@@ -48,7 +48,7 @@
             <dt>Owner</dt>
             <dd>
               @if (session.can('AssignDeal')) {
-                <app-member-filter label="Unassigned" [value]="d.owner?.id ?? null" (picked)="assign(d, $event || null)" />
+                <app-member-filter label="Owner" any="Unassigned" [value]="d.owner?.id ?? null" (picked)="assign(d, $event || null)" />
               } @else {
                 <app-person [name]="d.owner?.name" />
               }

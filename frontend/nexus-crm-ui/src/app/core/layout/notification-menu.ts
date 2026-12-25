@@ -1,5 +1,5 @@
 import { Component, inject, viewChild } from '@angular/core';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
@@ -11,6 +11,7 @@ import { ResourceView } from '../../shared/ui/resource-view';
 import { NotificationsApi } from '../api/engagement.api';
 import type { Notification } from '../api/models';
 import { NotificationStore } from '../services/notification.store';
+import { load } from '../../shared/ui/load';
 
 @Component({
   selector: 'app-notification-menu',
@@ -82,7 +83,7 @@ export class NotificationMenu {
   private readonly api = inject(NotificationsApi);
   private readonly router = inject(Router);
   protected readonly trigger = viewChild.required(MatMenuTrigger);
-  protected readonly recent = rxResource({ stream: () => this.api.list({ pageSize: 8 }) });
+  protected readonly recent = load({ stream: () => this.api.list({ pageSize: 8 }) });
 
   constructor() {
     const bar = inject(MatSnackBar);

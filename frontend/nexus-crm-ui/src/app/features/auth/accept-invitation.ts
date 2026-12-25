@@ -1,5 +1,4 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthApi } from '../../core/api/auth.api';
@@ -10,6 +9,7 @@ import { createSaver } from '../../shared/forms/save';
 import { HumanizePipe } from '../../shared/pipes/labels';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { FormMessage } from './form-message';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, TextField, FormMessage, HumanizePipe, ResourceView],
@@ -48,7 +48,7 @@ export class AcceptInvitation {
   protected readonly session = inject(SessionStore);
   private readonly api = inject(AuthApi);
   private readonly toast = inject(ToastService);
-  protected readonly preview = rxResource({ params: () => this.token(), stream: ({ params }) => this.api.invitation(params) });
+  protected readonly preview = load({ params: () => this.token(), stream: ({ params }) => this.api.invitation(params) });
   protected readonly isInvitee = computed(
     () => this.preview.hasValue() && this.session.user()?.email.toLowerCase() === this.preview.value().email.toLowerCase(),
   );

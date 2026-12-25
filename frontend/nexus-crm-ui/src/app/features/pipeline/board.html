@@ -6,7 +6,7 @@
   <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="create()"><app-icon name="plus" [size]="16" /> New deal</button>
 </app-page-header>
 
-<app-resource [of]="board">
+<app-resource [of]="board" tabindex="0">
   <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="!canMove">
     @for (column of columns(); track column.stage.id; let i = $index) {
       <section [class]="'column ' + column.tone" [attr.aria-label]="column.stage.name">

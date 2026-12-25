@@ -29,10 +29,12 @@
       }
     </ul>
   </nav>
-  <button type="button" class="collapse" (click)="toggle()" [attr.aria-expanded]="!collapsed()" aria-label="Sidebar">
+  <button type="button" class="collapse" (click)="toggle()" [attr.aria-expanded]="!collapsed()">
     <app-icon name="panel-left" [size]="18" />
-    @if (!collapsed()) {
-      <span>Collapse</span>
+    @if (collapsed()) {
+      <span class="visually-hidden">Expand sidebar</span>
+    } @else {
+      <span>Collapse <span class="visually-hidden">sidebar</span></span>
     }
   </button>
 </aside>

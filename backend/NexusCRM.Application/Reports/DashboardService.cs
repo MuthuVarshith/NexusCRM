@@ -65,7 +65,7 @@ public class DashboardService(
             Qualified = g.Count(l => l.QualifiedAt >= start && l.QualifiedAt < end),
             Converted = g.Count(l => l.ConvertedAt >= start && l.ConvertedAt < end),
             ConvertedOfNew = g.Count(l => l.CreatedAt >= start && l.CreatedAt < end && l.ConvertedAt != null)
-        }).FirstOrDefaultAsync(ct);
+        }).SingleOrDefaultAsync(ct);
 
         var deals = await access.Deals().GroupBy(_ => 1).Select(g => new
         {
@@ -75,7 +75,7 @@ public class DashboardService(
             Won = g.Count(d => d.Status == DealStatus.Won && d.ClosedAt >= start && d.ClosedAt < end),
             Lost = g.Count(d => d.Status == DealStatus.Lost && d.ClosedAt >= start && d.ClosedAt < end),
             WonValue = g.Sum(d => d.Status == DealStatus.Won && d.ClosedAt >= start && d.ClosedAt < end ? d.BaseValue : 0m)
-        }).FirstOrDefaultAsync(ct);
+        }).SingleOrDefaultAsync(ct);
 
         return new DashboardTotals(
             leads?.Total ?? 0, leads?.New ?? 0, leads?.NewThisMonth ?? 0, leads?.Qualified ?? 0, leads?.Converted ?? 0,

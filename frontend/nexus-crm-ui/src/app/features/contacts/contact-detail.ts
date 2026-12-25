@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -18,6 +17,7 @@ import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { DealDialog } from '../deals/deal-dialog';
 import { ContactDialog } from './contact-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [DatePipe, RouterLink, Badge, Can, Engagement, Icon, PageHeader, PersonLabel, RelatedDeals, ResourceView],
@@ -39,7 +39,7 @@ export class ContactDetail {
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   protected readonly history = this.api.history;
-  protected readonly contact = rxResource({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
+  protected readonly contact = load({ params: () => this.id(), stream: ({ params }) => this.api.get(params) });
   protected readonly address = computed(() => (this.contact.hasValue() ? addressText(this.contact.value().address) : ''));
 
   constructor() {

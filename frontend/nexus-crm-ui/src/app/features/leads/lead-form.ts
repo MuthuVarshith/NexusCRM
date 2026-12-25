@@ -1,5 +1,4 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { of } from 'rxjs';
@@ -16,6 +15,7 @@ import { enumOptions } from '../../shared/ui/filters';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { LEAD_SOURCES } from './lead-choices';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, DuplicateNotice, Icon, MemberField, PageHeader, ResourceView, SelectField, TextField],
@@ -66,7 +66,7 @@ export class LeadForm {
   });
   protected readonly saver = createSaver(this.form);
   /** The lead being edited, or an empty placeholder for a new one. */
-  protected readonly lead = rxResource({
+  protected readonly lead = load({
     params: () => ({ id: this.id() }),
     stream: ({ params }) => (params.id ? this.api.get(params.id) : of({} as Partial<Lead>)),
   });

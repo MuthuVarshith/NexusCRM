@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { ContactsApi } from '../../core/api/customers.api';
@@ -14,6 +13,7 @@ import { injectQueryList } from '../../shared/ui/query-list';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { SortHeader } from '../../shared/ui/sort-header';
 import { ContactDialog } from './contact-dialog';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [RouterLink, AgoPipe, Badge, Can, EmptyState, Filter, Icon, MemberFilter, PageHeader, Pager, PersonLabel, ResourceView, SearchBox, SortHeader],
@@ -36,7 +36,7 @@ export class ContactList {
     const page = this.list.page();
     return page ? `${page.totalCount.toLocaleString()} ${page.totalCount === 1 ? 'person' : 'people'}` : null;
   });
-  private readonly allTags = rxResource({ stream: () => this.api.tags(), defaultValue: [] });
+  private readonly allTags = load({ stream: () => this.api.tags(), defaultValue: [] });
   protected readonly tags = computed(() => (this.allTags.hasValue() ? this.allTags.value() : []).map((tag) => ({ value: tag, label: tag })));
 
   protected async create(): Promise<void> {

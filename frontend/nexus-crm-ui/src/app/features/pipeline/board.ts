@@ -1,6 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
@@ -21,6 +21,7 @@ import { DealDialog } from '../deals/deal-dialog';
 import { LostDialog } from '../deals/lost-dialog';
 import { moveCard } from './move-card';
 import { DealCard } from './deal-card';
+import { load } from '../../shared/ui/load';
 
 @Component({
   imports: [
@@ -47,7 +48,7 @@ export class PipelineBoard {
     this.pipelines().filter((p) => p !== this.fallback()).map((p) => ({ value: p.id, label: p.name })),
   );
 
-  protected readonly board = rxResource({
+  protected readonly board = load({
     params: () => {
       const id = this.chosen() ?? this.fallback()?.id;
       return id ? { id, owner: this.owner() } : undefined;

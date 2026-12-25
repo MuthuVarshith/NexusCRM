@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of } from 'rxjs';
 import { exportUrl } from '../../core/api/http';
 import { InsightsApi } from '../../core/api/insights.api';
@@ -14,6 +14,7 @@ import { Filter, Option } from '../../shared/ui/filters';
 import { Icon } from '../../shared/ui/icon';
 import { ResourceView } from '../../shared/ui/resource-view';
 import { periodText } from '../dashboard/dashboard';
+import { load } from '../../shared/ui/load';
 
 const KINDS: { value: ReportKind; label: string }[] = [
   { value: 'Leads', label: 'Lead generation' },
@@ -140,7 +141,7 @@ export class ReportPage {
     if (this.range() !== 'Custom') return { range: this.range(), ...team };
     return this.from() && this.to() ? { range: 'Custom', from: this.from(), to: this.to(), ...team } : { range: 'Quarter', ...team };
   });
-  protected readonly report = rxResource({
+  protected readonly report = load({
     params: () => ({ kind: this.kind(), query: this.query() }),
     stream: ({ params }) => this.api.report(params.kind, params.query),
   });

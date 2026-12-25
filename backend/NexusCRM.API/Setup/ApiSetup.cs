@@ -21,6 +21,7 @@ public static class ApiSetup
             })
             .AddJsonOptions(options =>
             {
+                options.AllowInputFormatterExceptionMessages = false;
                 options.JsonSerializerOptions.NumberHandling = JsonNumberHandling.Strict;
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
                 options.JsonSerializerOptions.Converters.Add(new UtcDateTimeOffsetConverter());

@@ -1,9 +1,9 @@
 import { Component, inject, input } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { DealsApi } from '../../core/api/deals.api';
 import { MoneyPipe } from '../pipes/format.pipes';
 import { ResourceView } from '../ui/resource-view';
+import { load } from '../ui/load';
 
 @Component({
   selector: 'app-related-deals',
@@ -46,7 +46,7 @@ import { ResourceView } from '../ui/resource-view';
 export class RelatedDeals {
   readonly query = input.required<{ contactId?: string; companyId?: string }>();
   private readonly api = inject(DealsApi);
-  protected readonly deals = rxResource({
+  protected readonly deals = load({
     params: () => ({ ...this.query(), pageSize: 10, sort: '-createdAt' }),
     stream: ({ params }) => this.api.list(params),
   });

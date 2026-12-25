@@ -30,7 +30,7 @@
             <dt>Owner</dt>
             <dd>
               @if (session.can('AssignLead') && l.status !== 'Converted') {
-                <app-member-filter label="Unassigned" [value]="l.owner?.id ?? null" (picked)="assign(l, $event || null)" />
+                <app-member-filter label="Owner" any="Unassigned" [value]="l.owner?.id ?? null" (picked)="assign(l, $event || null)" />
               } @else {
                 <app-person [name]="l.owner?.name" />
               }

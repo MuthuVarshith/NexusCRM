@@ -11,8 +11,9 @@ import { ToastService } from '../services/toast.service';
   selector: 'app-user-menu',
   imports: [MatMenuModule, RouterLink, Avatar, Icon],
   template: `
-    <button type="button" class="trigger" [matMenuTriggerFor]="menu" [attr.aria-label]="'Account of ' + session.name()">
+    <button type="button" class="trigger" [matMenuTriggerFor]="menu">
       <app-avatar [name]="session.name()" [size]="32" />
+      <span class="visually-hidden">Account of {{ session.name() }}</span>
     </button>
     <mat-menu #menu="matMenu" xPosition="before">
       <div class="who">

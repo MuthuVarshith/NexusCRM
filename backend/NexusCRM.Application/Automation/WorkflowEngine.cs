@@ -57,7 +57,7 @@ public class WorkflowEngine(
         // SKIP LOCKED: another instance holding this row is already running it.
         var execution = await db.WorkflowExecutions
             .FromSql($"SELECT * FROM workflow_executions WHERE id = {executionId} AND status = 'Pending' FOR UPDATE SKIP LOCKED")
-            .FirstOrDefaultAsync(ct);
+            .SingleOrDefaultAsync(ct);
         if (execution is null) return;
 
         var workflow = await db.Workflows.AsNoTracking().FirstOrDefaultAsync(w => w.Id == execution.WorkflowId, ct);

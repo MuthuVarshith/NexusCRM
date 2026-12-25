@@ -18,8 +18,11 @@ const FIELD_MODULES = [ReactiveFormsModule, MatFormFieldModule, MatInputModule, 
       <mat-label>{{ label() }}</mat-label>
       @if (rows()) {
         <textarea matInput [formControl]="control()" [rows]="rows()"></textarea>
+      } @else if (type() === 'number') {
+        <!-- Written out because Angular only reads numbers from inputs whose type is fixed in the template. -->
+        <input matInput type="number" [formControl]="control()" [attr.step]="step()" />
       } @else {
-        <input matInput [formControl]="control()" [type]="type()" [attr.autocomplete]="autocomplete()" [attr.step]="step()" />
+        <input matInput [formControl]="control()" [type]="type()" [attr.autocomplete]="autocomplete()" />
       }
       @if (hint()) {
         <mat-hint>{{ hint() }}</mat-hint>
