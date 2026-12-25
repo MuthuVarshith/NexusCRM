@@ -2,9 +2,10 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
-import { firstValueFrom, Observable } from 'rxjs';
+import { catchError, firstValueFrom, Observable, switchMap } from 'rxjs';
 import { LeadsApi } from '../../core/api/leads.api';
 import type { ConvertLeadResult, Lead, LeadStatus } from '../../core/api/models';
+import { ApiError } from '../../core/http/api-error';
 import { SessionStore } from '../../core/auth/session.store';
 import { PageTitle } from '../../core/services/page-title.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -79,7 +80,25 @@ export class LeadDetail {
   }
 
   protected pick(lead: Lead, status: string): Promise<void> {
-    return this.change(this.api.changeStatus(lead, status as LeadStatus), `Status is now ${status.toLowerCase()}.`);
+    return this.change(this.changeStatus(lead, status as LeadStatus), `Status is now ${status.toLowerCase()}.`);
+  }
+
+  /**
+   * Automation often assigns a lead moments after somebody creates it. A change like that does not affect this one,
+   * so it is tried again with the new version, unless the status itself was changed.
+   */
+  private changeStatus(lead: Lead, status: LeadStatus): Observable<Lead> {
+    return this.api.changeStatus(lead, status).pipe(
+      catchError((error: unknown) => {
+        if (ApiError.from(error).code !== 'stale') throw error;
+        return this.api.get(lead.id).pipe(
+          switchMap((current) => {
+            if (current.status !== lead.status) throw error;
+            return this.api.changeStatus(current, status);
+          }),
+        );
+      }),
+    );
   }
 
   protected assign(lead: Lead, ownerId: string | null): Promise<void> {
