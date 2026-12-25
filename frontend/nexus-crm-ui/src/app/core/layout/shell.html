@@ -1,0 +1,71 @@
+<a class="skip" href="#content" (click)="skip($event)">Skip to content</a>
+
+@if (menuOpen()) {
+  <div class="backdrop" (click)="menuOpen.set(false)"></div>
+}
+
+<aside [class.collapsed]="collapsed()" [class.open]="menuOpen()">
+  <a class="brand" routerLink="/overview" aria-label="NexusCRM, go to overview"><app-logo [withName]="!collapsed()" /></a>
+  <app-organization-menu [collapsed]="collapsed()" />
+  <nav aria-label="Main">
+    <ul>
+      @for (item of navigation(); track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [matTooltip]="item.label"
+            [matTooltipDisabled]="!collapsed()"
+            matTooltipPosition="right"
+            (click)="menuOpen.set(false)"
+          >
+            <app-icon [name]="item.icon" [size]="19" />
+            <span [class.visually-hidden]="collapsed()">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <button type="button" class="collapse" (click)="toggle()" [attr.aria-expanded]="!collapsed()" aria-label="Sidebar">
+    <app-icon name="panel-left" [size]="18" />
+    @if (!collapsed()) {
+      <span>Collapse</span>
+    }
+  </button>
+</aside>
+
+<div class="column">
+  <header class="top">
+    <button type="button" class="btn quiet icon burger" aria-label="Open menu" (click)="menuOpen.set(true)">
+      <app-icon name="menu" [size]="20" />
+    </button>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li>
+          <a routerLink="/overview">{{ session.organization()?.name }}</a>
+        </li>
+        @if (parent(); as parent) {
+          <li>
+            <a [routerLink]="parent.path">{{ parent.label }}</a>
+          </li>
+        }
+        <li aria-current="page">{{ title.name() }}</li>
+      </ol>
+    </nav>
+    <app-global-search />
+    <app-notification-menu />
+    <app-user-menu />
+  </header>
+
+  <main id="content" tabindex="-1">
+    @if (!session.user()?.emailConfirmed && !resent()) {
+      <p class="notice">
+        <app-icon name="mail" [size]="16" />
+        <span>Confirm your email address to be able to invite colleagues. We sent a link to {{ session.user()?.email }}.</span>
+        <button type="button" class="btn small" (click)="resend()">Send again</button>
+      </p>
+    }
+    <router-outlet />
+  </main>
+</div>

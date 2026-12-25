@@ -21,12 +21,16 @@ public static class ApiSetup
             })
             .AddJsonOptions(options =>
             {
+                options.JsonSerializerOptions.NumberHandling = JsonNumberHandling.Strict;
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
                 options.JsonSerializerOptions.Converters.Add(new UtcDateTimeOffsetConverter());
             });
         // OpenAPI describes types with these options, so they must match the ones above.
         services.ConfigureHttpJsonOptions(options =>
-            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
+        {
+            options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+            options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
+        });
 
         services.AddApiVersioning(options =>
         {

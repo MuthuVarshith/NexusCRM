@@ -1,0 +1,53 @@
+<app-page-header title="Automation" subtitle="Rules that react to changes, so routine follow-up happens by itself.">
+  <button type="button" class="btn primary" (click)="edit()"><app-icon name="plus" [size]="16" /> New workflow</button>
+</app-page-header>
+
+<app-resource [of]="workflows" [rows]="6">
+  <ul>
+    @for (workflow of workflows.value(); track workflow.id) {
+      <li [class.off]="!workflow.isActive">
+        <div class="head">
+          <div>
+            <h2>{{ workflow.name }}</h2>
+            @if (workflow.description) {
+              <p class="muted">{{ workflow.description }}</p>
+            }
+          </div>
+          <mat-slide-toggle [checked]="workflow.isActive" [aria-label]="workflow.name + ' is active'" (change)="setActive(workflow, $event.checked)" />
+          <button type="button" class="btn quiet small icon" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + workflow.name"><app-icon name="ellipsis" [size]="16" /></button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="edit(workflow)">Edit</button>
+            <button mat-menu-item (click)="remove(workflow)">Delete</button>
+          </mat-menu>
+        </div>
+        <dl>
+          <div><dt>When</dt><dd>{{ events[workflow.trigger] }}</dd></div>
+          @if (conditions(workflow); as text) {
+            <div><dt>If</dt><dd>{{ text }}</dd></div>
+          }
+          <div>
+            <dt>Then</dt>
+            <dd>
+              @for (action of workflow.actions; track $index) {
+                <span>{{ describe(action, members()) }}</span>
+              }
+            </dd>
+          </div>
+        </dl>
+        <button type="button" class="btn quiet small runs" (click)="toggleRuns(workflow.id)" [attr.aria-expanded]="open() === workflow.id">
+          {{ workflow.runCount ? 'Ran ' + workflow.runCount + ' times, last ' + (workflow.lastRunAt | ago) : 'Has not run yet' }}
+          <app-icon [name]="open() === workflow.id ? 'chevron-down' : 'chevron-right'" [size]="15" />
+        </button>
+        @if (open() === workflow.id) {
+          <app-workflow-runs [workflowId]="workflow.id" />
+        }
+      </li>
+    } @empty {
+      <li>
+        <app-empty icon="workflow" title="No workflows" text="Try one that gives every new lead an owner and a follow-up task.">
+          <button type="button" class="btn primary" (click)="edit()">New workflow</button>
+        </app-empty>
+      </li>
+    }
+  </ul>
+</app-resource>

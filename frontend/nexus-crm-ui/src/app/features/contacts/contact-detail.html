@@ -1,0 +1,46 @@
+<app-resource [of]="contact">
+  @if (contact.value(); as c) {
+    <app-page-header [title]="c.firstName + ' ' + c.lastName" [subtitle]="c.jobTitle">
+      <button type="button" class="btn" *appCan="'UpdateCustomer'" (click)="edit(c)"><app-icon name="pencil" [size]="15" /> Edit</button>
+      <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="addDeal(c)"><app-icon name="plus" [size]="16" /> New deal</button>
+      <button type="button" class="btn quiet icon" *appCan="'DeleteCustomer'" aria-label="Archive contact" title="Archive contact" (click)="archive(c)">
+        <app-icon name="archive" [size]="17" />
+      </button>
+    </app-page-header>
+
+    <div class="detail">
+      <aside>
+        <dl class="facts">
+          @if (c.company; as company) {
+            <div><dt>Company</dt><dd><a [routerLink]="['/companies', company.id]">{{ company.name }}</a></dd></div>
+          }
+          @if (c.email) {
+            <div><dt>Email</dt><dd><a [href]="'mailto:' + c.email">{{ c.email }}</a></dd></div>
+          }
+          @if (c.phone) {
+            <div><dt>Phone</dt><dd><a [href]="'tel:' + c.phone">{{ c.phone }}</a></dd></div>
+          }
+          @if (address()) {
+            <div><dt>Address</dt><dd>{{ address() }}</dd></div>
+          }
+          <div><dt>Owner</dt><dd><app-person [name]="c.owner?.name" /></dd></div>
+          @if (c.tags.length) {
+            <div>
+              <dt>Tags</dt>
+              <dd class="tags">
+                @for (tag of c.tags; track tag) {
+                  <app-badge>{{ tag }}</app-badge>
+                }
+              </dd>
+            </div>
+          }
+          <div><dt>Added</dt><dd>{{ c.createdAt | date: 'mediumDate' }}</dd></div>
+        </dl>
+        <app-related-deals *appCan="['ViewOwnDeals', 'ViewAllDeals']" [query]="{ contactId: c.id }" />
+      </aside>
+      <div class="main">
+        <app-engagement [record]="{ type: 'Contact', id: c.id, name: c.firstName + ' ' + c.lastName }" [history]="history" [version]="c.version" />
+      </div>
+    </div>
+  }
+</app-resource>

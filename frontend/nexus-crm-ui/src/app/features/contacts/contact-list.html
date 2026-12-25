@@ -1,0 +1,66 @@
+<app-page-header title="Contacts" [subtitle]="countText()">
+  <a class="btn" *appCan="'ExportCustomerData'" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export</a>
+  <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()"><app-icon name="plus" [size]="16" /> New contact</button>
+</app-page-header>
+
+<div class="filters">
+  <app-search-box label="Search contacts" [value]="list.text('search')" (searched)="list.patch({ search: $event })" />
+  <app-member-filter [value]="list.text('ownerId')" (picked)="list.patch({ ownerId: $event })" />
+  <app-filter label="Tag" [options]="tags()" [value]="list.text('tag')" (picked)="list.patch({ tag: $event })" />
+  @if (list.isFiltered()) {
+    <button type="button" class="btn quiet small" (click)="list.clear()">Clear</button>
+  }
+</div>
+
+<app-resource [of]="list.resource">
+  @if (list.items().length) {
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th appSort="name" [current]="sort()" (sorted)="list.patch({ sort: $event })">Name</th>
+            <th appSort="company" [current]="sort()" (sorted)="list.patch({ sort: $event })">Company</th>
+            <th class="wide-only">Email</th>
+            <th class="wide-only">Tags</th>
+            <th class="wide-only">Owner</th>
+            <th class="wide-only" appSort="createdAt" [current]="sort()" (sorted)="list.patch({ sort: $event })">Added</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contact of list.items(); track contact.id) {
+            <tr>
+              <td>
+                <a class="primary-cell" [routerLink]="contact.id">{{ contact.firstName }} {{ contact.lastName }}</a>
+                <span class="sub">{{ contact.jobTitle }}</span>
+              </td>
+              <td>
+                @if (contact.company; as company) {
+                  <a [routerLink]="['/companies', company.id]">{{ company.name }}</a>
+                }
+              </td>
+              <td class="wide-only">{{ contact.email }}</td>
+              <td class="wide-only">
+                <span class="tags">
+                  @for (tag of contact.tags; track tag) {
+                    <app-badge>{{ tag }}</app-badge>
+                  }
+                </span>
+              </td>
+              <td class="wide-only"><app-person [name]="contact.owner?.name" /></td>
+              <td class="wide-only muted">{{ contact.createdAt | ago }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [of]="list.page()!" (page)="list.patch({ page: $event })" />
+  } @else if (list.isFiltered()) {
+    <app-empty title="No contacts match" text="Loosen the search or the filters to see more.">
+      <button type="button" class="btn" (click)="list.clear()">Clear filters</button>
+    </app-empty>
+  } @else {
+    <app-empty icon="contact" title="No contacts yet" text="Add the people you do business with, or convert a qualified lead.">
+      <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()">New contact</button>
+    </app-empty>
+  }
+</app-resource>

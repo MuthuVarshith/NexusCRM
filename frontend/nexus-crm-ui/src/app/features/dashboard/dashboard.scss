@@ -1,0 +1,150 @@
+.ranges {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--sunken);
+
+  button {
+    padding: 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    line-height: 30px;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: var(--sheet);
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+}
+
+.dates {
+  display: flex;
+  gap: 6px;
+
+  input {
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--sheet);
+    font-size: 0.875rem;
+  }
+}
+
+.pipeline {
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+}
+
+.headline {
+  font-size: 2.5rem;
+  font-stretch: 88%;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 32px -28px;
+  border-block: 1px solid var(--line);
+
+  a {
+    display: grid;
+    align-content: start;
+    padding: 16px 28px;
+    border-right: 1px solid var(--line);
+    color: inherit;
+
+    &:hover {
+      background: var(--sunken);
+      text-decoration: none;
+    }
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  span {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+
+  strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  small {
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 36px 56px;
+
+  & + & {
+    margin-top: 40px;
+  }
+
+  > section:only-child {
+    grid-column: 1 / -1;
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+  }
+
+  .bars {
+    display: block;
+    margin-top: 20px;
+  }
+}
+
+p.muted {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1000px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+    margin-inline: -16px;
+
+    a {
+      padding-inline: 16px;
+    }
+  }
+
+  .headline {
+    font-size: 2rem;
+  }
+
+  .ranges {
+    flex-wrap: wrap;
+  }
+}

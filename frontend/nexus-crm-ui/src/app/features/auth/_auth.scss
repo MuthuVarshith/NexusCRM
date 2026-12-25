@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+}
+
+.lead {
+  margin-bottom: 24px;
+  color: var(--ink-2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 16px;
+  font-size: 0.875rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.after {
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.info {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.875rem;
+}

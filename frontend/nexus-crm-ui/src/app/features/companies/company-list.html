@@ -1,0 +1,56 @@
+<app-page-header title="Companies" [subtitle]="countText()">
+  <a class="btn" *appCan="'ExportCustomerData'" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export</a>
+  <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()"><app-icon name="plus" [size]="16" /> New company</button>
+</app-page-header>
+
+<div class="filters">
+  <app-search-box label="Search companies" [value]="list.text('search')" (searched)="list.patch({ search: $event })" />
+  <app-member-filter [value]="list.text('ownerId')" (picked)="list.patch({ ownerId: $event })" />
+  <app-filter label="Size" [options]="sizes" [value]="list.text('minEmployees')" (picked)="list.patch({ minEmployees: $event })" />
+  @if (list.isFiltered()) {
+    <button type="button" class="btn quiet small" (click)="list.clear()">Clear</button>
+  }
+</div>
+
+<app-resource [of]="list.resource">
+  @if (list.items().length) {
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th appSort="name" [current]="sort()" (sorted)="list.patch({ sort: $event })">Name</th>
+            <th class="wide-only" appSort="industry" [current]="sort()" (sorted)="list.patch({ sort: $event })">Industry</th>
+            <th class="num" appSort="employeeCount" [current]="sort()" (sorted)="list.patch({ sort: $event })">Employees</th>
+            <th class="num wide-only" appSort="annualRevenue" [current]="sort()" (sorted)="list.patch({ sort: $event })">Revenue</th>
+            <th class="num wide-only">Contacts</th>
+            <th class="wide-only">Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (company of list.items(); track company.id) {
+            <tr>
+              <td>
+                <a class="primary-cell" [routerLink]="company.id">{{ company.name }}</a>
+                <span class="sub">{{ place(company) }}</span>
+              </td>
+              <td class="wide-only">{{ company.industry }}</td>
+              <td class="num">{{ company.employeeCount | number }}</td>
+              <td class="num wide-only">{{ company.annualRevenue | money: null : 'compact' }}</td>
+              <td class="num wide-only">{{ company.contactCount }}</td>
+              <td class="wide-only"><app-person [name]="company.owner?.name" /></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [of]="list.page()!" (page)="list.patch({ page: $event })" />
+  } @else if (list.isFiltered()) {
+    <app-empty title="No companies match" text="Loosen the search or the filters to see more.">
+      <button type="button" class="btn" (click)="list.clear()">Clear filters</button>
+    </app-empty>
+  } @else {
+    <app-empty icon="building-2" title="No companies yet" text="Companies bring contacts and deals together in one place.">
+      <button type="button" class="btn primary" *appCan="'CreateCustomer'" (click)="create()">New company</button>
+    </app-empty>
+  }
+</app-resource>

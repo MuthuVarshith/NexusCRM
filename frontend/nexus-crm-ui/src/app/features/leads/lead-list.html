@@ -1,0 +1,85 @@
+<app-page-header title="Leads" [subtitle]="list.page() ? countText() : null">
+  <button type="button" class="btn" *appCan="'ImportLeads'" (click)="import()"><app-icon name="upload" [size]="16" /> Import</button>
+  <a class="btn" *appCan="'ExportCustomerData'" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export</a>
+  <a class="btn primary" *appCan="'CreateLead'" routerLink="/leads/new"><app-icon name="plus" [size]="16" /> New lead</a>
+</app-page-header>
+
+<div class="filters">
+  <app-search-box label="Search leads" [value]="list.text('search')" (searched)="list.patch({ search: $event })" />
+  <app-filter label="Status" [options]="statuses" [value]="list.text('status')" (picked)="list.patch({ status: $event })" />
+  <app-filter label="Source" [options]="sources" [value]="list.text('source')" (picked)="list.patch({ source: $event })" />
+  <app-member-filter *appCan="'ViewAllLeads'" [value]="list.text('ownerId')" (picked)="list.patch({ ownerId: $event, unassigned: null })" />
+  <app-filter label="Score" [options]="scores" [value]="list.text('minScore')" (picked)="list.patch({ minScore: $event })" />
+  @if (session.can('ViewAllLeads')) {
+    <button type="button" class="btn small" [attr.aria-pressed]="list.text('unassigned') === 'true'" [class.primary]="list.text('unassigned') === 'true'"
+      (click)="list.patch({ unassigned: list.text('unassigned') === 'true' ? null : 'true', ownerId: null })">Unassigned</button>
+  }
+  @if (list.isFiltered()) {
+    <button type="button" class="btn quiet small" (click)="list.clear()">Clear</button>
+  }
+</div>
+
+@if (selected().size) {
+  <div class="bulk" role="region" aria-label="Selected leads">
+    <strong>{{ selected().size }} selected</strong>
+    <app-filter label="Change status" [options]="bulkStatuses" (picked)="bulk({ status: $any($event) })" />
+    @if (session.can('AssignLead')) {
+      <app-member-filter label="Assign to" (picked)="bulk({ ownerId: $event })" />
+    }
+    @if (session.can('DeleteLead')) {
+      <button type="button" class="btn small" (click)="archiveSelected()"><app-icon name="archive" [size]="15" /> Archive</button>
+    }
+    <button type="button" class="btn quiet small" (click)="selected.set(emptySelection)">Cancel</button>
+  </div>
+}
+
+<app-resource [of]="list.resource">
+  @if (list.items().length) {
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            @if (session.can('UpdateLead')) {
+              <th class="tick"><input type="checkbox" aria-label="Select all on this page" [checked]="allSelected()" (change)="toggleAll()" /></th>
+            }
+            <th appSort="name" [current]="sort()" (sorted)="list.patch({ sort: $event })">Name</th>
+            <th>Status</th>
+            <th class="num" appSort="score" [current]="sort()" (sorted)="list.patch({ sort: $event })">Score</th>
+            <th class="wide-only">Source</th>
+            <th class="wide-only">Owner</th>
+            <th class="wide-only" appSort="createdAt" [current]="sort()" (sorted)="list.patch({ sort: $event })">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lead of list.items(); track lead.id) {
+            <tr>
+              @if (session.can('UpdateLead')) {
+                <td class="tick">
+                  <input type="checkbox" [attr.aria-label]="'Select ' + lead.firstName + ' ' + lead.lastName" [checked]="selected().has(lead.id)" (change)="toggle(lead.id)" />
+                </td>
+              }
+              <td>
+                <a class="primary-cell" [routerLink]="lead.id">{{ lead.firstName }} {{ lead.lastName }}</a>
+                <span class="sub">{{ lead.companyName ?? lead.email ?? lead.phone }}</span>
+              </td>
+              <td><app-badge [tone]="tones[lead.status]">{{ lead.status }}</app-badge></td>
+              <td class="num">{{ lead.score }}</td>
+              <td class="wide-only">{{ lead.source | humanize }}</td>
+              <td class="wide-only"><app-person [name]="lead.owner?.name" /></td>
+              <td class="wide-only muted">{{ lead.createdAt | ago }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [of]="list.page()!" (page)="list.patch({ page: $event })" />
+  } @else if (list.isFiltered()) {
+    <app-empty title="No leads match" text="Loosen the search or the filters to see more.">
+      <button type="button" class="btn" (click)="list.clear()">Clear filters</button>
+    </app-empty>
+  } @else {
+    <app-empty icon="target" title="Your first lead goes here" text="Add someone who showed interest, or import a list from a CSV file.">
+      <a class="btn primary" *appCan="'CreateLead'" routerLink="/leads/new">New lead</a>
+    </app-empty>
+  }
+</app-resource>

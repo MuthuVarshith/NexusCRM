@@ -1,0 +1,81 @@
+// The product's visual vocabulary. Components use these names, never raw colours.
+// Chart colours were checked for contrast and colour-vision deficiencies in both themes.
+@mixin light {
+  color-scheme: light;
+  --canvas: #e6eeea;
+  --sheet: #ffffff;
+  --sunken: #f3f7f5;
+  --raised: #ffffff;
+  --line: #d6e0db;
+  --line-strong: #b4c4bc;
+  --ink: #14241e;
+  --ink-2: #4a5d55;
+  --ink-3: #61736b;
+  --brand: #0f6b52;
+  --brand-hover: #0b5642;
+  --on-brand: #ffffff;
+  --brand-soft: #d9ede5;
+  --brand-ink: #0a5541;
+  --signal: #f0a91b;
+  --signal-soft: #fdefd0;
+  --signal-ink: #7a4d00;
+  --danger: #b3341f;
+  --danger-soft: #fbe3de;
+  --danger-ink: #96281a;
+  --info-soft: #dfe8fa;
+  --info-ink: #274d9e;
+  --shadow: 0 12px 32px rgb(16 42 33 / 16%), 0 2px 6px rgb(16 42 33 / 8%);
+
+  --stage-1: #7db9a3;
+  --stage-2: #4f9c82;
+  --stage-3: #26805f;
+  --stage-4: #0c5b45;
+  --stage-5: #073f30;
+  --on-stage-1: #0a2b21;
+  --on-stage-2: #06211a;
+  --on-stage-3: #ffffff;
+  --on-stage-4: #ffffff;
+  --on-stage-5: #ffffff;
+  --series: #0f7a5c;
+  --series-soft: #cfe6dc;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --canvas: #0c1512;
+  --sheet: #15211d;
+  --sunken: #1b2a25;
+  --raised: #1f302a;
+  --line: #2b3d36;
+  --line-strong: #486057;
+  --ink: #e7f0ec;
+  --ink-2: #aabcb4;
+  --ink-3: #8ea39a;
+  --brand: #54c7a0;
+  --brand-hover: #74d6b5;
+  --on-brand: #06261c;
+  --brand-soft: #1d4236;
+  --brand-ink: #8fe0c4;
+  --signal: #f3b63f;
+  --signal-soft: #453512;
+  --signal-ink: #f8d58c;
+  --danger: #ef8570;
+  --danger-soft: #4a231b;
+  --danger-ink: #f7b3a5;
+  --info-soft: #22355c;
+  --info-ink: #adc5f7;
+  --shadow: 0 12px 32px rgb(0 0 0 / 50%), 0 2px 6px rgb(0 0 0 / 40%);
+
+  --stage-1: #2a6653;
+  --stage-2: #378570;
+  --stage-3: #4da78a;
+  --stage-4: #76c6ac;
+  --stage-5: #a6e0cc;
+  --on-stage-1: #ffffff;
+  --on-stage-2: #ffffff;
+  --on-stage-3: #06211a;
+  --on-stage-4: #06211a;
+  --on-stage-5: #06211a;
+  --series: #2fa07c;
+  --series-soft: #21463a;
+}

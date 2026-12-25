@@ -1,0 +1,72 @@
+<app-page-header [title]="report.value()?.title ?? 'Reports'" [subtitle]="report.value()?.description">
+  <a class="btn" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export CSV</a>
+</app-page-header>
+
+<div class="layout">
+  <nav aria-label="Reports">
+    @for (option of kinds; track option.value) {
+      <button type="button" [attr.aria-current]="kind() === option.value ? 'true' : null" (click)="kind.set(option.value)">{{ option.label }}</button>
+    }
+  </nav>
+  <div class="body">
+    <div class="filters">
+      <app-filter label="Period" any="This quarter" [options]="ranges" [value]="range() === 'Quarter' ? null : range()" (picked)="range.set($event || 'Quarter')" />
+      @if (range() === 'Custom') {
+        <input type="date" aria-label="From" [value]="from()" (change)="from.set($any($event.target).value)" />
+        <input type="date" aria-label="To" [value]="to()" (change)="to.set($any($event.target).value)" />
+      }
+      @if (perPerson().includes(kind()) && teams().length) {
+        <app-filter label="All teams" [options]="teams()" [value]="team()" (picked)="team.set($event || null)" />
+      }
+      @if (report.value(); as r) {
+        <span class="muted">{{ period(r.firstDay, r.lastDay) }}</span>
+      }
+    </div>
+
+    <app-resource class="page-body" [of]="report">
+      @if (report.value(); as r) {
+        @if (r.rows.length) {
+          <figure>
+            <figcaption>{{ r.columns[r.chartColumn].label }}</figcaption>
+            @if (r.kind === 'Revenue') {
+              <app-column-chart [points]="points()" [format]="chartFormat()" />
+            } @else {
+              <app-bar-list [points]="points()" [format]="chartFormat()" />
+            }
+          </figure>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  @for (column of r.columns; track $index) {
+                    <th [class.num]="column.type !== 'Text'">{{ column.label }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of r.rows; track $index) {
+                  <tr>
+                    @for (cell of row; track $index) {
+                      <td [class.num]="r.columns[$index].type !== 'Text'">{{ text(cell, r.columns[$index], r.currency) }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+              @if (r.totals; as totals) {
+                <tfoot>
+                  <tr>
+                    @for (cell of totals; track $index) {
+                      <td [class.num]="r.columns[$index].type !== 'Text'">{{ text(cell, r.columns[$index], r.currency) }}</td>
+                    }
+                  </tr>
+                </tfoot>
+              }
+            </table>
+          </div>
+        } @else {
+          <app-empty icon="chart-column" title="Nothing in this period" text="Choose a longer period, or come back once there is data." />
+        }
+      }
+    </app-resource>
+  </div>
+</div>

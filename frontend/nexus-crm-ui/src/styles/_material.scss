@@ -1,0 +1,67 @@
+// Angular Material supplies behaviour and accessibility; its colours, shapes and type come from our tokens.
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: mat.$green-palette,
+      typography: 'Instrument Sans Variable',
+      density: -3,
+    )
+  );
+
+  --mat-sys-primary: var(--brand);
+  --mat-sys-on-primary: var(--on-brand);
+  --mat-sys-primary-container: var(--brand-soft);
+  --mat-sys-on-primary-container: var(--brand-ink);
+  --mat-sys-secondary-container: var(--brand-soft);
+  --mat-sys-on-secondary-container: var(--brand-ink);
+  --mat-sys-surface: var(--sheet);
+  --mat-sys-surface-bright: var(--sheet);
+  --mat-sys-surface-container: var(--raised);
+  --mat-sys-surface-container-low: var(--raised);
+  --mat-sys-surface-container-high: var(--raised);
+  --mat-sys-surface-container-highest: var(--sunken);
+  --mat-sys-surface-variant: var(--sunken);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-on-surface-variant: var(--ink-2);
+  --mat-sys-outline: var(--line-strong);
+  --mat-sys-outline-variant: var(--line);
+  --mat-sys-error: var(--danger);
+  --mat-sys-inverse-surface: var(--ink);
+  --mat-sys-inverse-on-surface: var(--sheet);
+  --mat-sys-inverse-primary: var(--signal);
+  --mat-sys-corner-extra-large: 14px;
+  --mat-sys-corner-extra-small: 7px;
+  --mat-sys-level2: var(--shadow);
+  --mat-sys-level3: var(--shadow);
+
+  @include mat.menu-overrides((container-shape: 10px));
+  @include mat.dialog-overrides((container-max-width: 95vw, container-elevation-shadow: var(--shadow)));
+  @include mat.form-field-overrides((outlined-container-shape: 8px, outlined-outline-color: var(--line-strong)));
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-dialog-surface {
+  background: var(--sheet) !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-top: 16px;
+}
+
+.mat-mdc-dialog-actions {
+  gap: 8px;
+  padding: 12px 24px 20px !important;
+}
+
+.notification-panel.mat-mdc-menu-panel {
+  width: 380px;
+  max-width: 92vw;
+}

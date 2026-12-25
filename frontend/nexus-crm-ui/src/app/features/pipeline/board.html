@@ -1,0 +1,50 @@
+<app-page-header title="Sales pipeline" [subtitle]="summary()">
+  @if (pipelines().length > 1) {
+    <app-filter label="Pipeline" [any]="defaultName()" [options]="otherPipelines()" [value]="chosen()" (picked)="chosen.set($event || null)" />
+  }
+  <app-member-filter *appCan="'ViewAllDeals'" label="All owners" [value]="owner()" (picked)="owner.set($event || null)" />
+  <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="create()"><app-icon name="plus" [size]="16" /> New deal</button>
+</app-page-header>
+
+<app-resource [of]="board">
+  <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="!canMove">
+    @for (column of columns(); track column.stage.id; let i = $index) {
+      <section [class]="'column ' + column.tone" [attr.aria-label]="column.stage.name">
+        <header>
+          <div class="bar"></div>
+          <h2>{{ column.stage.name }}</h2>
+          <p>
+            <strong>{{ column.totalValue | money: currency() : 'compact' }}</strong>
+            {{ column.dealCount }} {{ column.dealCount === 1 ? 'deal' : 'deals' }}
+            @if (column.stage.kind === 'Open') {
+              <span>at {{ column.stage.probability }}%</span>
+            }
+          </p>
+        </header>
+        <ul cdkDropList [cdkDropListData]="column" (cdkDropListDropped)="dropped($event)" [attr.data-stage]="column.stage.name">
+          @for (card of column.deals; track card.id) {
+            <li cdkDrag [cdkDragData]="card">
+              <app-deal-card [card]="card" [open]="column.stage.kind === 'Open'" />
+              @if (canMove) {
+                <button type="button" class="btn quiet small icon move" [matMenuTriggerFor]="menu" [attr.aria-label]="'Move ' + card.name">
+                  <app-icon name="ellipsis" [size]="15" />
+                </button>
+                <mat-menu #menu="matMenu">
+                  @for (target of columns(); track target.stage.id) {
+                    @if (target !== column) {
+                      <button mat-menu-item (click)="moveTo(card, column, target)">Move to {{ target.stage.name.toLowerCase() }}</button>
+                    }
+                  }
+                </mat-menu>
+              }
+            </li>
+          }
+          @if (column.dealCount > column.deals.length) {
+            <li class="more"><a routerLink="/deals" [queryParams]="{ stageId: column.stage.id }">See all {{ column.dealCount }} deals</a></li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</app-resource>
+<p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>

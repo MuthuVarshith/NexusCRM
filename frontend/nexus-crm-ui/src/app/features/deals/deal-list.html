@@ -1,0 +1,59 @@
+<app-page-header title="Deals" [subtitle]="countText()">
+  <a class="btn" *appCan="'ExportCustomerData'" [href]="exportHref()" download><app-icon name="download" [size]="16" /> Export</a>
+  <a class="btn" routerLink="/pipeline"><app-icon name="kanban" [size]="16" /> Board</a>
+  <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="create()"><app-icon name="plus" [size]="16" /> New deal</button>
+</app-page-header>
+
+<div class="filters">
+  <app-search-box label="Search deals" [value]="list.text('search')" (searched)="list.patch({ search: $event })" />
+  <app-filter label="Status" [options]="statuses" [value]="list.text('status')" (picked)="list.patch({ status: $event })" />
+  <app-filter label="Stage" [options]="stages()" [value]="list.text('stageId')" (picked)="list.patch({ stageId: $event })" />
+  <app-member-filter *appCan="'ViewAllDeals'" [value]="list.text('ownerId')" (picked)="list.patch({ ownerId: $event })" />
+  <app-filter label="Value" [options]="values" [value]="list.text('minValue')" (picked)="list.patch({ minValue: $event })" />
+  @if (list.isFiltered()) {
+    <button type="button" class="btn quiet small" (click)="list.clear()">Clear</button>
+  }
+</div>
+
+<app-resource [of]="list.resource">
+  @if (list.items().length) {
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th appSort="name" [current]="sort()" (sorted)="list.patch({ sort: $event })">Name</th>
+            <th class="num" appSort="value" [current]="sort()" (sorted)="list.patch({ sort: $event })">Value</th>
+            <th appSort="stage" [current]="sort()" (sorted)="list.patch({ sort: $event })">Stage</th>
+            <th class="num wide-only" appSort="probability" [current]="sort()" (sorted)="list.patch({ sort: $event })">Probability</th>
+            <th class="wide-only" appSort="expectedCloseDate" [current]="sort()" (sorted)="list.patch({ sort: $event })">Expected close</th>
+            <th class="wide-only">Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (deal of list.items(); track deal.id) {
+            <tr>
+              <td>
+                <a class="primary-cell" [routerLink]="deal.id">{{ deal.name }}</a>
+                <span class="sub">{{ deal.company?.name ?? deal.contact?.name }}</span>
+              </td>
+              <td class="num">{{ deal.value | money: deal.currency }}</td>
+              <td><app-badge [tone]="tone(deal)">{{ deal.stage.name }}</app-badge></td>
+              <td class="num wide-only">{{ deal.probability }}%</td>
+              <td class="wide-only">{{ deal.expectedCloseDate | date: 'mediumDate' }}</td>
+              <td class="wide-only"><app-person [name]="deal.owner?.name" /></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [of]="list.page()!" (page)="list.patch({ page: $event })" />
+  } @else if (list.isFiltered()) {
+    <app-empty title="No deals match" text="Loosen the search or the filters to see more.">
+      <button type="button" class="btn" (click)="list.clear()">Clear filters</button>
+    </app-empty>
+  } @else {
+    <app-empty icon="handshake" title="No deals yet" text="A deal is a sale you are working on. Create one, or convert a qualified lead.">
+      <button type="button" class="btn primary" *appCan="'CreateDeal'" (click)="create()">New deal</button>
+    </app-empty>
+  }
+</app-resource>

@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource-variable/instrument-sans/standard.css';
+@use 'styles/tokens';
+@use 'styles/material';
+@use 'styles/elements';
+@use 'styles/patterns';
+
+:root {
+  @include tokens.light;
+}
+
+:root[data-theme='dark'] {
+  @include tokens.dark;
+}

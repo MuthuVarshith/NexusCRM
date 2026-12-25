@@ -1,0 +1,45 @@
+<app-page-header [title]="id() ? 'Edit lead' : 'New lead'" [subtitle]="id() ? null : 'Someone who may become a customer.'" />
+
+<app-resource class="page-body" [of]="lead" [rows]="6">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    @if (saver.error()) {
+      <p class="form-error" role="alert"><app-icon name="circle-alert" [size]="17" /> {{ saver.error() }}</p>
+    }
+    <app-duplicate-notice [matches]="duplicates()" (accepted)="save(true)" />
+
+    <fieldset>
+      <legend>Person</legend>
+      <div class="form-grid">
+        <app-text-field label="First name" [control]="form.controls.firstName" />
+        <app-text-field label="Last name" [control]="form.controls.lastName" />
+        <app-text-field label="Email" type="email" [control]="form.controls.email" />
+        <app-text-field label="Phone" type="tel" [control]="form.controls.phone" />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Work</legend>
+      <div class="form-grid">
+        <app-text-field label="Company" [control]="form.controls.companyName" />
+        <app-text-field label="Job title" [control]="form.controls.jobTitle" />
+        <app-text-field label="Industry" [control]="form.controls.industry" />
+        <app-text-field label="Location" [control]="form.controls.location" />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Interest</legend>
+      <div class="form-grid">
+        <app-select-field label="Source" [options]="sources" [control]="form.controls.source" />
+        <app-text-field label="Score, 0 to 100" type="number" hint="How promising this lead looks" [control]="form.controls.score" />
+        @if (!id() && session.can('AssignLead')) {
+          <app-member-field empty="Let automation decide" [control]="form.controls.ownerId" />
+        }
+        <app-text-field class="full" label="What are they looking for?" [rows]="4" [control]="form.controls.description" />
+      </div>
+    </fieldset>
+
+    <footer>
+      <button type="submit" class="btn primary" [disabled]="saver.saving()">{{ saver.saving() ? 'Saving…' : id() ? 'Save changes' : 'Create lead' }}</button>
+      <a class="btn" [routerLink]="id() ? ['/leads', id()] : '/leads'">Cancel</a>
+    </footer>
+  </form>
+</app-resource>

@@ -1,0 +1,98 @@
+<app-page-header title="Team management" [subtitle]="session.organization()?.name">
+  @if (session.can('ManageTeams')) {
+    <button type="button" class="btn" (click)="editTeam()"><app-icon name="users" [size]="16" /> New team</button>
+  }
+  @if (session.can('ManageUsers')) {
+    <button type="button" class="btn primary" (click)="invite()"><app-icon name="user-plus" [size]="16" /> Invite people</button>
+  }
+</app-page-header>
+
+<mat-tab-group animationDuration="0" mat-stretch-tabs="false">
+  <mat-tab label="People">
+    <app-resource [of]="members">
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>Name</th><th>Role</th><th class="wide-only">Teams</th><th class="wide-only">Joined</th><th><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            @for (member of members.value(); track member.userId) {
+              <tr [class.inactive]="!member.isActive">
+                <td>
+                  <span class="person">
+                    <app-avatar [name]="member.name" [size]="32" />
+                    <span><span class="primary-cell">{{ member.name }}{{ member.userId === session.user()?.id ? ' (you)' : '' }}</span><span class="sub">{{ member.email }}</span></span>
+                  </span>
+                </td>
+                <td>
+                  @if (member.canManage && member.isActive) {
+                    <app-filter [any]="member.role | humanize" [label]="'Role of ' + member.name" [options]="rolesFor(member)" (picked)="setRole(member, $any($event))" />
+                  } @else {
+                    {{ member.role | humanize }}
+                  }
+                </td>
+                <td class="wide-only">{{ member.teams.join(', ') }}</td>
+                <td class="wide-only muted">{{ member.joinedAt | date: 'mediumDate' }}</td>
+                <td class="num">
+                  @if (!member.isActive) {
+                    <app-badge>Deactivated</app-badge>
+                  }
+                  @if (member.canManage) {
+                    <button type="button" class="btn small" (click)="setActive(member, !member.isActive)">{{ member.isActive ? 'Deactivate' : 'Reactivate' }}</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-resource>
+    @if (session.can('ManageUsers')) {
+      @if (invitations.value()?.length) {
+        <section class="page-body invitations">
+          <h2>Waiting for an answer</h2>
+          <ul>
+            @for (invitation of invitations.value(); track invitation.id) {
+              <li>
+                <span><strong>{{ invitation.email }}</strong> as {{ invitation.role | humanize }}, invited by {{ invitation.invitedBy }}. Expires {{ invitation.expiresAt | ago }}.</span>
+                <button type="button" class="btn small" (click)="revoke(invitation)">Withdraw</button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </mat-tab>
+  <mat-tab label="Teams">
+    <app-resource class="page-body teams" [of]="teams" [rows]="4">
+      <ul>
+        @for (team of teams.value(); track team.id) {
+          <li>
+            <div class="grow">
+              <h2>{{ team.name }}</h2>
+              @if (team.description) {
+                <p class="muted">{{ team.description }}</p>
+              }
+              <p class="people">
+                @for (member of team.members; track member.userId) {
+                  <span><app-avatar [name]="member.name" [size]="24" /> {{ member.name }}{{ member.isLead ? ' (lead)' : '' }}</span>
+                }
+              </p>
+            </div>
+            @if (session.can('ManageTeams')) {
+              <button type="button" class="btn small" (click)="editTeam(team)">Edit</button>
+              <button type="button" class="btn small" (click)="removeTeam(team)">Delete</button>
+            }
+          </li>
+        } @empty {
+          <li><app-empty class="grow" icon="users" title="No teams yet" text="Teams group people so that reports can compare them." /></li>
+        }
+      </ul>
+    </app-resource>
+  </mat-tab>
+  @if (session.can('ManageUsers', 'ManageOrganization')) {
+    <mat-tab label="Roles">
+      <ng-template matTabContent><app-role-editor /></ng-template>
+    </mat-tab>
+  }
+</mat-tab-group>

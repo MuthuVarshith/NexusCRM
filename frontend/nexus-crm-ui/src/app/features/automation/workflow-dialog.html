@@ -1,0 +1,57 @@
+<app-form-dialog [title]="existing ? 'Edit workflow' : 'New workflow'" action="Save workflow" [form]="form" [saving]="saver.saving()" [error]="saver.error()" (submitted)="save()">
+  <div [formGroup]="form">
+    <app-text-field label="Name" [control]="form.controls.name" />
+    <app-text-field label="What it is for (optional)" [control]="form.controls.description" />
+
+    <h3>When</h3>
+    <app-select-field label="Something happens" [options]="triggers" [control]="form.controls.trigger" />
+
+    <h3>If</h3>
+    @if (!conditions.length) {
+      <p class="muted">No conditions, so it runs every time.</p>
+    }
+    @for (condition of conditions.controls; track condition; let i = $index) {
+      <div class="line">
+        <app-select-field label="Field" [options]="fields()" [control]="condition.controls.field" />
+        <app-select-field label="Test" [options]="operators" [control]="condition.controls.operator" />
+        @if (needsValue(condition.getRawValue().operator)) {
+          @if (choices(condition.getRawValue().field); as options) {
+            <app-select-field label="Value" [options]="options" [control]="condition.controls.value" />
+          } @else {
+            <app-text-field label="Value" [control]="condition.controls.value" />
+          }
+        } @else {
+          <span></span>
+        }
+        <button type="button" class="btn quiet icon" aria-label="Remove condition" (click)="conditions.removeAt(i)"><app-icon name="x" [size]="16" /></button>
+      </div>
+    }
+    <button type="button" class="btn small" (click)="addCondition()"><app-icon name="plus" [size]="15" /> Add condition</button>
+
+    <h3>Then</h3>
+    @for (action of actions.controls; track action; let i = $index) {
+      <div class="action">
+        <div class="line">
+          <app-select-field label="Do this" [options]="actionTypes" [control]="action.controls.type" />
+          <app-select-field label="For" [options]="recipients(action.getRawValue().type)" [control]="action.controls.recipient" />
+          @if (action.getRawValue().recipient === 'SpecificUser') {
+            <app-member-field label="Person" [control]="action.controls.userId" />
+          } @else {
+            <span></span>
+          }
+          <button type="button" class="btn quiet icon" aria-label="Remove action" [disabled]="actions.length === 1" (click)="actions.removeAt(i)"><app-icon name="x" [size]="16" /></button>
+        </div>
+        @if (action.getRawValue().type !== 'AssignOwner') {
+          <app-text-field [label]="action.getRawValue().type === 'CreateTask' ? 'Task title' : 'Message'" hint="{record} becomes the name of the lead, deal or task" [control]="action.controls.message" />
+        }
+        @if (action.getRawValue().type === 'CreateTask') {
+          <div class="form-grid">
+            <app-select-field label="Priority" [options]="priorities" [control]="action.controls.priority" />
+            <app-text-field label="Due after this many hours" type="number" [control]="action.controls.dueInHours" />
+          </div>
+        }
+      </div>
+    }
+    <button type="button" class="btn small" (click)="addAction()"><app-icon name="plus" [size]="15" /> Add action</button>
+  </div>
+</app-form-dialog>

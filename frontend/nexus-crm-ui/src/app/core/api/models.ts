@@ -1,0 +1,88 @@
+// Short names for the types generated from the API's OpenAPI document (`npm run api:types`).
+import type { components } from './schema';
+
+type Schemas = components['schemas'];
+
+export interface Paged<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+}
+
+export type Activity = Schemas['TimelineItemDto'];
+export type ActivityType = Schemas['ActivityType'];
+export type Address = Schemas['AddressDto'];
+export type AuditEntry = Schemas['AuditEntryDto'];
+export type Board = Schemas['BoardDto'];
+export type BoardCard = Schemas['BoardCardDto'];
+export type BoardColumn = Schemas['BoardColumnDto'];
+export type BulkResult = Schemas['BulkResult'];
+export type BulkUpdateLeads = Schemas['BulkUpdateLeadsRequest'];
+export type Company = Schemas['CompanyDto'];
+export type ConditionOperator = Schemas['ConditionOperator'];
+export type Contact = Schemas['ContactDto'];
+export type ConvertLead = Schemas['ConvertLeadRequest'];
+export type ConvertLeadResult = Schemas['ConvertLeadResult'];
+export type CreateLead = Schemas['CreateLeadRequest'];
+export type CreateOrganization = Schemas['CreateOrganizationRequest'];
+export type CrmEvent = Schemas['CrmEventType'];
+export type CurrentUser = Schemas['CurrentUserDto'];
+export type Dashboard = Schemas['DashboardDto'];
+export type Deal = Schemas['DealDto'];
+export type DealStatus = Schemas['DealStatus'];
+export type DuplicateMatch = Schemas['DuplicateMatch'];
+export type ImportResult = Schemas['ImportResult'];
+export type Invitation = Schemas['InvitationDto'];
+export type InvitationPreview = Schemas['InvitationPreview'];
+export type Lead = Schemas['LeadDto'];
+export type LeadSource = Schemas['LeadSource'];
+export type LeadStatus = Schemas['LeadStatus'];
+export type Member = Schemas['MemberDto'];
+export type MemberOption = Schemas['MemberOption'];
+export type Notification = Schemas['NotificationDto'];
+export type NotificationType = Schemas['NotificationType'];
+export type Organization = Schemas['OrganizationDto'];
+export type Permission = Schemas['Permission'];
+export type Person = Schemas['PersonDto'];
+export type Pipeline = Schemas['PipelineDto'];
+export type RecordLink = Schemas['RecordLinkDto'];
+export type RecordType = Schemas['RecordType'];
+export type Register = Schemas['RegisterRequest'];
+export type ReportColumn = Schemas['ReportColumn'];
+export type ReportKind = Schemas['ReportKind'];
+export type Report = Omit<Schemas['ReportResult'], 'rows' | 'totals'> & {
+  rows: (string | number)[][];
+  totals: (string | number)[] | null;
+};
+export type RolePermissions = Schemas['RolePermissionsDto'];
+export type SaveActivity = Schemas['SaveActivityRequest'];
+export type SaveCompany = Schemas['SaveCompanyRequest'];
+export type SaveContact = Schemas['SaveContactRequest'];
+export type SaveDeal = Schemas['SaveDealRequest'];
+export type SaveNote = Schemas['SaveNoteRequest'];
+export type SavePipeline = Schemas['SavePipelineRequest'];
+export type SaveTask = Schemas['SaveTaskRequest'];
+export type SaveTeam = Schemas['SaveTeamRequest'];
+export type SaveWorkflow = Schemas['SaveWorkflowRequest'];
+export type SearchHit = Schemas['SearchHit'];
+export type Session = Schemas['SessionDto'];
+export type Stage = Schemas['StageDto'];
+export type StageHistory = Schemas['StageHistoryDto'];
+export type StageKind = Schemas['StageKind'];
+export type StageSlice = Schemas['StageSlice'];
+export type Task = Schemas['TaskDto'];
+export type TaskFilter = Schemas['TaskFilter'];
+export type TaskPriority = Schemas['TaskPriority'];
+export type Team = Schemas['TeamDto'];
+export type TenantRole = Schemas['TenantRole'];
+export type UpdateLead = Schemas['UpdateLeadRequest'];
+export type UpdateOrganization = Schemas['UpdateOrganizationRequest'];
+export type UpdateProfile = Schemas['UpdateProfileRequest'];
+export type Workflow = Schemas['WorkflowDto'];
+export type WorkflowAction = Schemas['ActionDto'];
+export type WorkflowActionType = Schemas['WorkflowActionType'];
+export type WorkflowCondition = Schemas['ConditionDto'];
+export type WorkflowExecution = Schemas['WorkflowExecutionDto'];
+export type WorkflowRecipient = Schemas['WorkflowRecipient'];
+export type WorkflowTrigger = Schemas['TriggerDto'];

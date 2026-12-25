@@ -1,0 +1,153 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+app-resource {
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+
+  ::ng-deep > div {
+    height: 100%;
+  }
+}
+
+.columns {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  padding: 0 28px 16px;
+}
+
+.column {
+  display: flex;
+  flex: 1 0 236px;
+  flex-direction: column;
+  max-width: 340px;
+  min-height: 0;
+
+  header {
+    padding: 0 2px 10px;
+  }
+
+  h2 {
+    margin-top: 9px;
+  }
+
+  p {
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+
+  strong {
+    margin-right: 5px;
+    color: var(--ink);
+  }
+
+  ul {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+    padding: 8px;
+    overflow-y: auto;
+    border-radius: 12px;
+    background: var(--sunken);
+  }
+
+  li {
+    position: relative;
+  }
+}
+
+/* The same band as on the overview, cut into columns. */
+.bar {
+  height: 12px;
+  margin-right: -9px;
+  background: var(--fill);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%, 6px 50%);
+}
+
+.s1 {
+  --fill: var(--stage-1);
+}
+.s2 {
+  --fill: var(--stage-2);
+}
+.s3 {
+  --fill: var(--stage-3);
+}
+.s4 {
+  --fill: var(--stage-4);
+}
+.s5 {
+  --fill: var(--stage-5);
+}
+.won {
+  --fill: var(--signal);
+}
+.lost {
+  --fill: var(--line-strong);
+}
+
+li[cdkDrag] {
+  cursor: grab;
+}
+
+.move {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: var(--raised);
+  opacity: 0;
+
+  &:focus-visible,
+  li:hover > &,
+  &[aria-expanded='true'] {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .move {
+    opacity: 1;
+  }
+}
+
+.more {
+  padding: 6px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.cdk-drag-preview {
+  list-style: none;
+  cursor: grabbing;
+
+  app-deal-card {
+    box-shadow: var(--shadow);
+    rotate: 1.5deg;
+  }
+
+  .move {
+    display: none;
+  }
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.35;
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging li:not(.cdk-drag-placeholder) {
+  transition: transform 180ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (max-width: 720px) {
+  .columns {
+    padding-inline: 16px;
+  }
+}
