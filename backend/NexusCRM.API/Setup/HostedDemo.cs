@@ -82,7 +82,11 @@ public static class HostedDemo
         var labels = uri.Host.Split('.');
         if (labels[0].EndsWith("-pooler", StringComparison.Ordinal)) labels[0] = labels[0][..^"-pooler".Length];
 
-        var isPrivate = uri.Query.Contains("sslmode=disable", StringComparison.OrdinalIgnoreCase);
+        // Over the internet the certificate must be valid. A name without a domain is inside the provider's private
+        // network, where Render encrypts with a certificate it signed itself.
+        var encryption = uri.Query.Contains("sslmode=disable", StringComparison.OrdinalIgnoreCase) ? SslMode.Disable
+            : labels.Length == 1 ? SslMode.Require
+            : SslMode.VerifyFull;
         return new NpgsqlConnectionStringBuilder
         {
             Host = string.Join('.', labels),
@@ -90,7 +94,7 @@ public static class HostedDemo
             Database = Uri.UnescapeDataString(uri.AbsolutePath.TrimStart('/')),
             Username = Uri.UnescapeDataString(user),
             Password = Uri.UnescapeDataString(password),
-            SslMode = isPrivate ? SslMode.Disable : SslMode.VerifyFull
+            SslMode = encryption
         };
     }
 }

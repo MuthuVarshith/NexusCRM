@@ -37,14 +37,13 @@ to that job.
 
 ## Free hosting
 
-For a public demo, one container on Render's free plan serves both the API and the web app, and Neon's free plan holds
-the database. `render.yaml` and `docker/hosted-demo.Dockerfile` describe it.
+For a public demo, Render's free plan runs one container with the API and the web app, and a PostgreSQL 19 database.
+`render.yaml` and `docker/hosted-demo.Dockerfile` describe it.
 
-1. Create a project on [Neon](https://neon.com). Choose **PostgreSQL 19** and the region **AWS Singapore**, which is
-   closest to the server. Click **Connect** and copy the connection string (`postgresql://...`).
-2. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/MuthuVarshith/NexusCRM), sign in with GitHub,
-   paste the string as `DATABASE_OWNER_URL` and apply. The password of the runtime account is generated.
-3. The first start creates the tables and the demo data. Sign in at the address Render shows as `maya@larkspur.example`
+1. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/MuthuVarshith/NexusCRM), sign in with GitHub
+   and apply the plan. There is nothing to fill in: Render passes the database address to the application and generates
+   the password of the runtime account.
+2. The first start creates the tables and the demo data. Sign in at the address Render shows as `maya@larkspur.example`
    with `demo-password-2026`.
 
 After that, Render deploys every push to `main` once GitHub Actions has passed.
@@ -56,13 +55,17 @@ server is configured. Row-level security, permissions and secure cookies work as
 Know the limits before you share the address:
 
 - The server sleeps after 15 minutes without traffic, and the next visitor waits about a minute.
-- The free plans allow 750 server hours, 100 database compute hours and 1 GB of data a month.
+- **The free database expires 30 days after it was created**, and Render deletes it 14 days later unless it is upgraded.
+  Delete it and sync the Blueprint again to get a new one with fresh demo data. For a demo that lasts, use a database that
+  does not expire: create a free PostgreSQL 19 project on [Neon](https://neon.com) and set its connection string as
+  `DATABASE_OWNER_URL` in place of the `fromDatabase` entry in `render.yaml`.
+- A workspace has 750 free server hours a month, shared by all its free services, and one free database with 1 GB.
 - The demo password is public, so visitors can change the demo data. Do not keep real customer data there.
 - The process holds the database owner's credentials, which the normal setup avoids.
 - Invitations and password resets are not delivered. Render's free plan blocks the usual mail ports. To send email, set
   `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password` and `Email__From` for a provider that accepts port 2525.
 
-To start again with fresh demo data, run `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` in Neon's SQL editor and
+To start again with fresh demo data, allow your address under the database's access control, connect as the owner, run `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` and
 restart the service. This deletes everything in the database.
 
 ## Migrations

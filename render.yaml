@@ -1,4 +1,12 @@
-# Free demo on Render, with the database on Neon. See "Free hosting" in docs/deployment.md.
+# Free demo on Render. See "Free hosting" in docs/deployment.md.
+databases:
+  - name: nexuscrm-db
+    plan: free # Expires 30 days after it was created.
+    region: singapore
+    postgresMajorVersion: "19"
+    databaseName: nexuscrm
+    ipAllowList: [] # Reachable from the service only, not from the internet.
+
 services:
   - type: web
     name: nexuscrm
@@ -11,9 +19,10 @@ services:
     # Every push to the main branch is deployed once GitHub Actions has passed.
     autoDeployTrigger: checksPass
     envVars:
-      # Render asks for this one: the connection string that Neon shows, postgresql://user:password@host/database
       - key: DATABASE_OWNER_URL
-        sync: false
+        fromDatabase:
+          name: nexuscrm-db
+          property: connectionString
       - key: APP_DB_PASSWORD
         generateValue: true
       - key: Security__TrustForwardedHeaders

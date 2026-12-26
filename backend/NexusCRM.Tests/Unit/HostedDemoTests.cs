@@ -27,6 +27,14 @@ public class HostedDemoTests
         Assert.Equal((6543, SslMode.Disable), (settings.Port, settings.SslMode));
     }
 
+    [Fact]
+    public void A_name_on_the_private_network_is_encrypted_without_a_public_certificate()
+    {
+        var settings = HostedDemo.ParseDatabaseUrl("postgresql://owner:secret@dpg-abc123-a/nexuscrm");
+
+        Assert.Equal(("dpg-abc123-a", 5432, SslMode.Require), (settings.Host, settings.Port, settings.SslMode));
+    }
+
     [Theory]
     [InlineData("Host=db;Username=owner")]
     [InlineData("https://owner:secret@db/crm")]

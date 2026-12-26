@@ -96,8 +96,8 @@ docker compose --profile app run --rm -e ASPNETCORE_ENVIRONMENT=Development api 
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MuthuVarshith/NexusCRM)
 
-The button starts the application on [Render](https://render.com) and asks for the address of a free PostgreSQL 19
-database on [Neon](https://neon.com). [docs/deployment.md](docs/deployment.md#free-hosting) has the steps and the limits.
+The button creates the application and a PostgreSQL 19 database on [Render](https://render.com)'s free plan.
+[docs/deployment.md](docs/deployment.md#free-hosting) has the steps and the limits.
 
 ## Develop
 
