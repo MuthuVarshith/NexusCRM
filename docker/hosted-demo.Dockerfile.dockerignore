@@ -1,0 +1,11 @@
+*
+!backend
+!frontend/nexus-crm-ui
+**/bin
+**/obj
+**/TestResults
+backend/NexusCRM.Tests
+**/node_modules
+**/dist
+**/.angular
+**/.env*

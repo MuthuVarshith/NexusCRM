@@ -48,3 +48,13 @@ public class LoggingEmailSender(ILogger<LoggingEmailSender> logger) : IEmailSend
         return Task.CompletedTask;
     }
 }
+
+/// <summary>For the hosted demo without a mail server. The body is not logged, because it can contain sign-in links.</summary>
+public class DiscardingEmailSender(ILogger<DiscardingEmailSender> logger) : IEmailSender
+{
+    public Task SendAsync(string to, string subject, string htmlBody, CancellationToken ct)
+    {
+        logger.LogInformation("Email discarded (no SMTP server configured). Subject: {Subject}", subject);
+        return Task.CompletedTask;
+    }
+}

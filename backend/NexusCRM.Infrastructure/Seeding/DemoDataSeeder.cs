@@ -12,7 +12,7 @@ namespace NexusCRM.Infrastructure.Seeding;
 
 /// <summary>
 /// Fills one organization with a year of believable, invented sales data for development and demonstrations.
-/// Deterministic, so screenshots and manual checks can be repeated. Never runs in production.
+/// Deterministic, so screenshots and manual checks can be repeated. Never runs in production, except in the hosted demo.
 /// </summary>
 public class DemoDataSeeder(AppDbContext db, UserManager<User> users, WorkContext work, TimeProvider clock)
 {

@@ -4,6 +4,13 @@ A multi-tenant CRM for sales teams: leads, contacts, companies, deals on a drag-
 reports, live notifications and simple workflow automation. Many organizations share one installation and never see each
 other's data, which the application and PostgreSQL enforce independently.
 
+![A walkthrough: signing in, creating and converting a lead, winning the deal on the board, reports and dark mode](docs/screenshots/demo.gif)
+
+The recording shows the real application with its demo data. It is also available as a
+[video](docs/screenshots/demo.mp4) at normal speed.
+
+## Screenshots
+
 ![Overview](docs/screenshots/overview.png)
 
 | Sales pipeline | Deal |
@@ -43,7 +50,7 @@ backend/
   NexusCRM.API              HTTP, cookies, SignalR
   NexusCRM.Tests            Unit and integration tests
 frontend/nexus-crm-ui/      Angular application, unit tests in src/, browser tests in e2e/
-docker/                     Database initialization
+docker/                     Database initialization, single image for free hosting
 docs/                       Design documents
 ```
 
@@ -67,6 +74,13 @@ docker compose --profile app run --rm -e ASPNETCORE_ENVIRONMENT=Development api 
 
 The other demo people show what each role sees: `tomas` (admin), `priya` (sales manager), `daniel`, `aiko` and `leila`
 (sales representatives) and `owen` (support agent), all `@larkspur.example`.
+
+## Put a demo online for free
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MuthuVarshith/NexusCRM)
+
+The button starts the application on [Render](https://render.com) and asks for the address of a free PostgreSQL 19
+database on [Neon](https://neon.com). [docs/deployment.md](docs/deployment.md#free-hosting) has the steps and the limits.
 
 ## Develop
 

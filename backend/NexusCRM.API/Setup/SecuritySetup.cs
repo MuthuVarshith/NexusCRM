@@ -59,6 +59,7 @@ public static class SecuritySetup
         services.Configure<ForwardedHeadersOptions>(options =>
         {
             options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
+            if (!string.IsNullOrWhiteSpace(security.ClientAddressHeader)) options.ForwardedForHeaderName = security.ClientAddressHeader;
             // The proxy's address is not known in advance inside a container network.
             options.KnownIPNetworks.Clear();
             options.KnownProxies.Clear();

@@ -8,6 +8,7 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddHostedDemo();
 builder.AddObservability();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
@@ -19,8 +20,10 @@ var app = builder.Build();
 if (args is [var command, ..] && await app.TryRunCommandAsync(command)) return;
 
 if (app.Configuration.GetValue<bool>("Security:TrustForwardedHeaders")) app.UseForwardedHeaders();
+app.UseHostedDemoScheme();
 app.UseSerilogRequestLogging();
 app.UseSecurityHeaders();
+app.UseWebAppFiles();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseCors();
@@ -38,7 +41,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi().AllowAnonymous();
     app.MapScalarApiReference().AllowAnonymous();
 }
+app.MapWebApp();
 
+await app.PrepareHostedDemoAsync();
 app.Run();
 
 /// <summary>Visible to the integration tests.</summary>

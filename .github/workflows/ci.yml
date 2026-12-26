@@ -97,3 +97,24 @@ jobs:
         with:
           name: playwright-report
           path: frontend/nexus-crm-ui/playwright-report/
+
+  hosted-demo:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f docker/hosted-demo.Dockerfile -t nexuscrm-demo .
+      - name: Start it within the limits of a free server, with an owner account that is not a superuser
+        run: |
+          docker network create demo
+          docker run -d --name db --network demo -e POSTGRES_HOST_AUTH_METHOD=trust postgres:19
+          timeout 60 sh -c 'until docker exec db pg_isready -q -h 127.0.0.1; do sleep 1; done'
+          docker exec db psql -U postgres -c "CREATE ROLE owner LOGIN CREATEROLE" -c "CREATE DATABASE crm OWNER owner"
+          docker run -d --name demo --network demo --memory 512m -p 8080:8080 \
+            -e DATABASE_OWNER_URL='postgresql://owner:unused@db/crm?sslmode=disable' \
+            -e APP_DB_PASSWORD="$(openssl rand -hex 16)" -e RENDER_EXTERNAL_URL=https://demo.example nexuscrm-demo
+          timeout 120 sh -c 'until curl -sf http://localhost:8080/health/ready; do sleep 2; done'
+          curl -sf http://localhost:8080/ | grep -q '<app-root'
+      - if: failure()
+        run: docker logs demo

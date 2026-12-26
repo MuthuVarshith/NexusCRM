@@ -119,6 +119,8 @@ public static class DependencyInjection
             services.AddSingleton<IEmailSender, SmtpEmailSender>();
         else if (!environment.IsProduction())
             services.AddSingleton<IEmailSender, LoggingEmailSender>();
+        else if (configuration.GetValue<bool>("HostedDemo:Enabled"))
+            services.AddSingleton<IEmailSender, DiscardingEmailSender>();
         else
             throw new InvalidOperationException("Email:Host is required in production.");
     }

@@ -13,6 +13,12 @@ public class SecurityOptions
     /// <summary>Set when the API is only reachable through a reverse proxy that sets X-Forwarded-* itself.</summary>
     public bool TrustForwardedHeaders { get; set; }
 
+    /// <summary>
+    /// Header in which the proxy reports the visitor's address when it is not X-Forwarded-For. Only name a header that
+    /// the proxy overwrites, or visitors can choose their own address.
+    /// </summary>
+    public string? ClientAddressHeader { get; set; }
+
     /// <summary>Sign-in, registration and password reset attempts per client address and minute.</summary>
     public int AuthRequestsPerMinute { get; set; } = 20;
 
