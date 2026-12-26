@@ -4,6 +4,11 @@ A multi-tenant CRM for sales teams: leads, contacts, companies, deals on a drag-
 reports, live notifications and simple workflow automation. Many organizations share one installation and never see each
 other's data, which the application and PostgreSQL enforce independently.
 
+## Live demo
+
+**[Open NexusCRM](https://nexuscrm-za3q.onrender.com)** and sign in with a [demo login](#demo-login). It runs on a free server that sleeps when nobody
+uses it, so the first visit can take a minute.
+
 ## Demo video
 
 **[▶ Watch the demo video](https://cdn.jsdelivr.net/gh/MuthuVarshith/NexusCRM@main/docs/screenshots/demo.mp4)** (40 seconds, plays in the browser)
@@ -27,8 +32,8 @@ The demo organization, Larkspur Supply, has an account for every role. They all 
 | `leila@larkspur.example` | Sales representative | The same role, with other records |
 | `owen@larkspur.example` | Support agent | Customers and tasks, without deals |
 
-These accounts hold invented data and exist only after the demo data has been added, as described
-[below](#try-it-with-docker). [Hosting the free demo](#put-a-demo-online-for-free) adds them by itself.
+These accounts hold invented data. They work in the [live demo](#live-demo), and in your own copy once you have added the
+demo data, as described [below](#try-it-with-docker). Everybody shares them, so please leave the data tidy.
 
 ## Screenshots
 
