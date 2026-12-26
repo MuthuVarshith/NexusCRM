@@ -4,10 +4,31 @@ A multi-tenant CRM for sales teams: leads, contacts, companies, deals on a drag-
 reports, live notifications and simple workflow automation. Many organizations share one installation and never see each
 other's data, which the application and PostgreSQL enforce independently.
 
-![A walkthrough: signing in, creating and converting a lead, winning the deal on the board, reports and dark mode](docs/screenshots/demo.gif)
+## Demo video
 
-The recording shows the real application with its demo data. It is also available as a
-[video](docs/screenshots/demo.mp4) at normal speed.
+**[▶ Watch the demo video](https://cdn.jsdelivr.net/gh/MuthuVarshith/NexusCRM@main/docs/screenshots/demo.mp4)** (40 seconds, plays in the browser)
+
+[![A walkthrough: signing in, creating and converting a lead, winning the deal on the board, reports and dark mode](docs/screenshots/demo.gif)](https://cdn.jsdelivr.net/gh/MuthuVarshith/NexusCRM@main/docs/screenshots/demo.mp4)
+
+It shows the real application with its demo data: signing in, creating a lead, converting it, winning the deal on the
+board, reports and dark mode.
+
+## Demo login
+
+The demo organization, Larkspur Supply, has an account for every role. They all use the password `demo-password-2026`.
+
+| Email | Role | What to look at |
+| --- | --- | --- |
+| `maya@larkspur.example` | Owner | Everything. Start here |
+| `tomas@larkspur.example` | Admin | Team management, automation, settings |
+| `priya@larkspur.example` | Sales manager | The whole team's pipeline and reports |
+| `daniel@larkspur.example` | Sales representative | A representative's daily work |
+| `aiko@larkspur.example` | Sales representative | The same role, with other records |
+| `leila@larkspur.example` | Sales representative | The same role, with other records |
+| `owen@larkspur.example` | Support agent | Customers and tasks, without deals |
+
+These accounts hold invented data and exist only after the demo data has been added, as described
+[below](#try-it-with-docker). [Hosting the free demo](#put-a-demo-online-for-free) adds them by itself.
 
 ## Screenshots
 
@@ -65,15 +86,11 @@ docker compose --profile app up -d --build
 
 Open <http://localhost:8080> and create an organization. Emails arrive in the bundled inbox at <http://localhost:8025>.
 
-To look around with data instead, add the demo organization and sign in as `maya@larkspur.example` with the password
-`demo-password-2026`:
+To look around with data instead, add the demo organization and use a [demo login](#demo-login):
 
 ```bash
 docker compose --profile app run --rm -e ASPNETCORE_ENVIRONMENT=Development api seed-demo
 ```
-
-The other demo people show what each role sees: `tomas` (admin), `priya` (sales manager), `daniel`, `aiko` and `leila`
-(sales representatives) and `owen` (support agent), all `@larkspur.example`.
 
 ## Put a demo online for free
 
